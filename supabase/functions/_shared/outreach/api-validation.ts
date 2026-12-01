@@ -3,12 +3,16 @@ import { templateError } from "./template.ts";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const ALLOWED_ENTRY_KINDS = new Set(["webhook", "import", "manual"]);
+const ALLOWED_ENTRY_KINDS = new Set(["webhook", "import", "manual", "meta_form", "form"]);
 
 export type SequenceStepInput = {
   position: number;
   offset_minutes: number;
   message_template: string;
+  channel: "whatsapp" | "email";
+  email_subject: string | null;
+  resend_template_id: string | null;
+  start_button: boolean;
 };
 
 export function validateSteps(value: unknown): SequenceStepInput[] {
@@ -35,10 +39,41 @@ export function validateSteps(value: unknown): SequenceStepInput[] {
     ) {
       throw new Error("Os offsets devem ser estritamente crescentes.");
     }
+    const channel: "whatsapp" | "email" = row.channel === "email" ? "email" : "whatsapp";
+    const templateId = typeof row.resend_template_id === "string" && row.resend_template_id.trim()
+      ? row.resend_template_id.trim()
+      : null;
+    const subject = typeof row.email_subject === "string" && row.email_subject.trim()
+      ? row.email_subject.trim()
+      : null;
+    if (channel === "email") {
+      // E-mail: texto próprio (com assunto) ou template do Resend. As variáveis
+      // do e-mail são as das mensagens automáticas (lead, deal, proposta…).
+      if (!templateId && (!message || !subject)) {
+        throw new Error(`Passo ${index + 1}: e-mail precisa de assunto e texto, ou de um template do Resend.`);
+      }
+      return {
+        position,
+        offset_minutes: offset,
+        message_template: message || `[template Resend ${templateId}]`,
+        channel,
+        email_subject: subject,
+        resend_template_id: templateId,
+        start_button: false,
+      };
+    }
     if (!message) throw new Error(`Mensagem vazia no passo ${index}.`);
     const invalid = templateError(message);
     if (invalid) throw new Error(`Passo ${index + 1}: ${invalid}`);
-    return { position, offset_minutes: offset, message_template: message };
+    return {
+      position,
+      offset_minutes: offset,
+      message_template: message,
+      channel,
+      email_subject: null,
+      resend_template_id: null,
+      start_button: row.start_button === true,
+    };
   });
   return steps;
 }

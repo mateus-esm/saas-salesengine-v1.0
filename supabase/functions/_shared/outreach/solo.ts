@@ -1,4 +1,4 @@
-import { sendViaSolo } from "../solo-sender.ts";
+import { sendButtonsViaSolo, sendViaSolo } from "../solo-sender.ts";
 import { classifySoloResult } from "./classify.ts";
 import type {
   DeliveryResult,
@@ -77,8 +77,28 @@ async function resolveSoloLine(ctx: ResolveCtx): Promise<ResolveLineResult> {
 
 async function deliverSolo(
   line: OutreachLine,
-  req: { phone: string; text: string },
+  req: { phone: string; text: string; buttons?: Array<{ id: string; text: string }> },
 ): Promise<DeliveryResult> {
+  // Sprint 19 — botão de resposta; se a API recusar, segue como texto.
+  if (req.buttons?.length) {
+    const withButtons = await sendButtonsViaSolo({
+      instanceName: line.ref,
+      phone: req.phone,
+      text: req.text,
+      buttons: req.buttons,
+    });
+    if (withButtons.ok) {
+      return {
+        outcome: "sent",
+        retryable: false,
+        providerStatus: null,
+        providerBody: { provider_message_id: withButtons.providerMessageId, buttons: true },
+        providerMessageId: withButtons.providerMessageId ?? null,
+        providerChatId: null,
+      };
+    }
+    console.warn("[outreach-solo] botões recusados, enviando texto:", withButtons.error);
+  }
   const result = await sendViaSolo({
     // O sender carrega este campo por compatibilidade, mas não o lê.
     supabase: undefined,

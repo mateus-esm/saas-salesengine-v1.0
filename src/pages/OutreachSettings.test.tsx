@@ -99,7 +99,12 @@ function renderPage() {
 }
 
 describe("OutreachSettings", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    // Sprint 19 — a tela tem abas; estes testes são da aba de cadências.
+    window.history.replaceState({}, "", "/outreach?tab=sequences");
+    Element.prototype.scrollIntoView = vi.fn();
+  });
 
   it("voltar à tela abre a regra salva e salvar edita a mesma sequência (não cria outra)", async () => {
     mockBackend([SEQUENCE]);

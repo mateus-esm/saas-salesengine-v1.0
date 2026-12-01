@@ -13,12 +13,14 @@
 // leitura: a porta órfã não é apagada nem desativada aqui.
 // ============================================================================
 
-export const OUTREACH_ENTRY_KINDS = ["webhook", "import", "manual"] as const;
+export const OUTREACH_ENTRY_KINDS = ["webhook", "import", "manual", "meta_form", "form"] as const;
 
 const KIND_LABEL: Record<string, string> = {
   webhook: "Webhook",
   import: "Importação",
   manual: "Manual",
+  meta_form: "Formulário Meta",
+  form: "Formulário",
 };
 
 type WebhookConfigRef = {
