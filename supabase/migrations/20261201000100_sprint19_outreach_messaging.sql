@@ -43,7 +43,8 @@ create table if not exists public.outreach_rules (
   -- Marcos: só negócios destas pipelines. Vazio = todas.
   pipeline_ids       uuid[] not null default '{}',
   recipient          text not null check (recipient in ('lead', 'referrer', 'owner', 'team', 'phones')),
-  -- recipient = 'phones': telefones (WhatsApp) ou e-mails (e-mail), um por item.
+  -- Telefones (WhatsApp) ou e-mails: o destino de recipient = 'phones' e, nos
+  -- outros, "também enviar para".
   extra_to           text[] not null default '{}',
   channel            text not null check (channel in ('whatsapp', 'email')),
   body               text not null default '',
@@ -207,7 +208,8 @@ begin
      where p_rule.recipient = 'team' and p.equipe_id = p_rule.equipe_id
        and p.access_status = 'active' and p.user_id is not null
     union all
-    select 'phones', null, null, x, x from unnest(p_rule.extra_to) x where p_rule.recipient = 'phones'
+    -- Números/e-mails fixos: o destino da regra 'phones', ou "também enviar para" nas outras.
+    select 'phones', null, null, x, x from unnest(p_rule.extra_to) x
   loop
     v_addr := public._outreach_address(p_rule.channel, case when p_rule.channel = 'email' then r.email else r.phone end);
     if v_addr is null then continue; end if;

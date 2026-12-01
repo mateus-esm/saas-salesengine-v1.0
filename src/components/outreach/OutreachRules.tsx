@@ -56,7 +56,7 @@ export function OutreachRules() {
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["outreach-rules"] });
   const save = useMutation({
-    mutationFn: (rule: OutreachRule) => invokeOutreach({ action: "upsert-rule", rule: { ...rule, extra_to: rule.recipient === "phones" ? extraText : [] } }),
+    mutationFn: (rule: OutreachRule) => invokeOutreach({ action: "upsert-rule", rule: { ...rule, extra_to: extraText } }),
     onSuccess: async () => {
       await refresh();
       setDraft(null);
@@ -207,9 +207,9 @@ export function OutreachRules() {
                 </div>
               </div>
 
-              {draft.recipient === "phones" && (
+              {(
                 <div className="space-y-1">
-                  <Label>{draft.channel === "email" ? "E-mails" : "Números com DDI e DDD"} (um por linha)</Label>
+                  <Label>{draft.recipient === "phones" ? "" : "Também enviar para — "}{draft.channel === "email" ? "e-mails" : "números com DDI e DDD"} (um por linha{draft.recipient === "phones" ? "" : ", opcional"})</Label>
                   <Textarea rows={3} value={extraText} onChange={(e) => setExtraText(e.target.value)} placeholder={draft.channel === "email" ? "comercial@empresa.com" : "5585999990000"} />
                 </div>
               )}

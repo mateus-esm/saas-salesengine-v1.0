@@ -108,7 +108,7 @@ function validateRule(input: Body) {
     entry_ids: event === "lead_created" ? uuids(input.entry_ids) : [],
     pipeline_ids: uuids(input.pipeline_ids),
     recipient,
-    extra_to: recipient === "phones" ? extraTo : [],
+    extra_to: extraTo,
     channel,
     body,
     subject: channel === "email" ? (text(input.subject) || null) : null,
