@@ -28,10 +28,18 @@ export type JobContext = {
     name: string | null;
     phone: string | null;
     source: string | null;
+    email?: string | null;
   };
   /** null no job de follow-up: não há inscrição. */
-  enrollment: { id: string; sequence_id: string } | null;
-  step: { message_template: string };
+  enrollment: { id: string; sequence_id: string; paused_channels?: string[] } | null;
+  step: {
+    message_template: string;
+    /** Sprint 19 — canal do passo (padrão whatsapp). */
+    channel?: "whatsapp" | "email";
+    email_subject?: string | null;
+    resend_template_id?: string | null;
+    start_button?: boolean;
+  };
   settings: OutreachSettings & {
     send_window_start: string;
     send_window_end: string;
@@ -72,6 +80,18 @@ export interface WorkerDependencies {
     job: OutreachJob,
     now: Date,
   ): Promise<InServiceCheck & { error?: string }>;
+  /** Sprint 19 — passo de e-mail (Resend). */
+  deliverEmail?(
+    job: OutreachJob,
+    context: JobContext,
+  ): Promise<{
+    status: FinishStatus;
+    error?: string | null;
+    retryable?: boolean;
+    result?: Record<string, unknown> | null;
+  }>;
+  /** Texto do botão "Iniciar atendimento" dos passos com botão, por equipe. */
+  buttonText?(equipeId: string): string;
   /** SE-REV-005 — cancela a inscrição (e os jobs na fila dela). */
   cancelEnrollment?(
     enrollmentId: string,
@@ -114,6 +134,38 @@ export async function processOutreachBatch(
         processed++;
         continue;
       }
+
+      // Sprint 19 — canal pausado pelo CRM e passo de e-mail.
+      const channel = context.step.channel ?? "whatsapp";
+      if (context.enrollment?.paused_channels?.includes(channel)) {
+        await deps.finish(job.id, "skipped", "channel_paused", null, false);
+        processed++;
+        continue;
+      }
+      if (channel === "email") {
+        const current = deps.now?.() ?? new Date();
+        const allowed = nextAllowedSendTime(current, {
+          start: context.settings.send_window_start,
+          end: context.settings.send_window_end,
+          timezone: context.settings.timezone,
+        });
+        if (allowed.getTime() > current.getTime()) {
+          await deps.defer(job.id, allowed, "outside_send_window");
+          processed++;
+          continue;
+        }
+        if (!deps.deliverEmail) {
+          await deps.finish(job.id, "failed", "email_not_supported", null, false);
+          processed++;
+          continue;
+        }
+        const outcome = await deps.deliverEmail(job, context);
+        await deps.finish(job.id, outcome.status, outcome.error ?? null, outcome.result ?? null, outcome.retryable ?? false);
+        if (outcome.status === "failed") errors++;
+        processed++;
+        continue;
+      }
+
       if (isTechnicalPhone(context.lead.phone)) {
         await deps.finish(job.id, "skipped", "technical_phone", null, false);
         processed++;
@@ -208,14 +260,23 @@ export async function processOutreachBatch(
         continue;
       }
 
-      const delivery = await provider.deliver(line, { phone, text });
-      const result = deliveryResult(provider.id, line.key, text, delivery);
+      const buttonText = (deps.buttonText?.(job.equipe_id) ?? "Iniciar atendimento").trim();
+      const withButton = context.step.start_button === true && provider.id === "solo";
+      const finalText = withButton ? text + `
+
+👉 _Toque no botão abaixo ou responda: *${buttonText}*_` : text;
+      const delivery = await provider.deliver(line, {
+        phone,
+        text: finalText,
+        ...(withButton ? { buttons: [{ id: "start_service", text: buttonText }] } : {}),
+      });
+      const result = deliveryResult(provider.id, line.key, finalText, delivery);
       if (delivery.outcome === "sent") {
         try {
           const conversationId = await deps.persist(
             job,
             context,
-            text,
+            finalText,
             line,
             delivery,
           );

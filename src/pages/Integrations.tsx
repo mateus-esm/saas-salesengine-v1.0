@@ -10,6 +10,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MetaPanel } from "@/components/integrations/MetaPanel";
+import { ResendIntegrationCard } from "@/components/outreach/ResendIntegrationCard";
+import { useResendTemplates } from "@/components/outreach/OutreachRules";
 import { useIntegrations, type Integration } from "@/hooks/useGrowth";
 import { useMetaIntegration } from "@/hooks/useMeta";
 import { metaConnectionState } from "@/lib/meta";
@@ -80,6 +82,14 @@ const CATALOG: CatalogItem[] = [
     available: true,
   },
   {
+    id: "resend",
+    name: "Resend · E-mail",
+    category: "Automação",
+    description: "E-mails das cadências, mensagens automáticas, disparos em massa e do CRM saindo pelo seu domínio.",
+    logo: <Tile bg="#000000">R</Tile>,
+    available: true,
+  },
+  {
     id: "meta_capi",
     name: "Meta · API de Conversões",
     category: "Conversões",
@@ -97,7 +107,7 @@ const CATALOG: CatalogItem[] = [
   },
 ];
 
-const CATEGORIES: ("Todas" | Category)[] = ["Todas", "Anúncios", "Captação", "Conversões"];
+const CATEGORIES: ("Todas" | Category)[] = ["Todas", "Anúncios", "Captação", "Conversões", "Automação"];
 
 /**
  * Sprint 16 — Integrações, como uma galeria. Windsor.ai: cada equipe conecta a
@@ -113,6 +123,7 @@ export default function Integrations() {
 
   const items = CATALOG.filter((i) => (cat === "Todas" || i.category === cat) && (!q || `${i.name} ${i.description}`.toLowerCase().includes(q.toLowerCase())));
   const windsorOn = !!windsor && windsor.status !== "disconnected";
+  const resendOn = useResendTemplates(true).data?.connected === true;
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6 p-4 sm:p-6">
@@ -145,7 +156,7 @@ export default function Integrations() {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((i) => {
-          const connected = (i.id === "windsor" && windsorOn) || (i.id === "meta" && (metaState === "connected" || metaState === "reconnect"));
+          const connected = (i.id === "windsor" && windsorOn) || (i.id === "resend" && resendOn) || (i.id === "meta" && (metaState === "connected" || metaState === "reconnect"));
           const hasError = i.id === "windsor" ? windsor?.status === "error" : i.id === "meta" && metaState === "reconnect";
           return (
             <div key={i.id} className={cn("flex flex-col rounded-xl border border-border bg-card p-4 transition-shadow hover:shadow-md", !i.available && "opacity-70")}>
@@ -167,7 +178,7 @@ export default function Integrations() {
               </div>
               <p className="mt-3 flex-1 text-sm text-muted-foreground">{i.description}</p>
               <div className="mt-4">
-                {i.id === "windsor" || i.id === "meta" ? (
+                {i.id === "windsor" || i.id === "meta" || i.id === "resend" ? (
                   <Button size="sm" variant={connected ? "outline" : "default"} onClick={() => setOpen(i.id)}>
                     {connected ? "Gerenciar" : "Conectar"}
                   </Button>
@@ -194,6 +205,16 @@ export default function Integrations() {
             </DialogDescription>
           </DialogHeader>
           <WindsorPanel />
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={open === "resend"} onOpenChange={(o) => setOpen(o ? "resend" : null)}>
+        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Resend · E-mail</DialogTitle>
+            <DialogDescription>A chave fica no cofre do Rev; aqui aparecem só as configurações de envio.</DialogDescription>
+          </DialogHeader>
+          <ResendIntegrationCard />
         </DialogContent>
       </Dialog>
 

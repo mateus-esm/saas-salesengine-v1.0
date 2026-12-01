@@ -35,6 +35,10 @@ import { usePipelineStagesV2 } from "@/hooks/usePipelineStagesV2";
 import { useCreateContactAtomic, type CreateContactAtomicResult } from "@/hooks/useCreateContactAtomic";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
+import { Checkbox } from "@/components/ui/checkbox";
+import { invokeOutreach } from "@/lib/outreach-api";
+import { EVENT_LABEL, RECIPIENT_LABEL, type OutreachRule } from "@/lib/outreach-rules";
 
 interface AddContactModalProps {
   open: boolean;
@@ -82,6 +86,18 @@ export const AddContactModal = ({ open, onClose, onCreated }: AddContactModalPro
     : formData.origin_category === "partner_channel" ? "Parceria"
     : "Campanha";
   const [selectedPipelineId, setSelectedPipelineId] = useState<string>("");
+  // Sprint 19 — mensagens de abertura no cadastro manual: quem cadastra escolhe.
+  const openingRules = useQuery<{ rules: OutreachRule[] }>({
+    queryKey: ["outreach-rules-opening"],
+    queryFn: () => invokeOutreach({ action: "list-rules" }),
+    enabled: open,
+    staleTime: 60_000,
+  });
+  const isReferral = formData.origin_category === "referral" && !!referredById;
+  const availableOpening = (openingRules.data?.rules ?? []).filter((r) =>
+    r.enabled && (r.event === "lead_created" || (r.event === "referral_created" && isReferral)));
+  const [openingPicks, setOpeningPicks] = useState<Record<string, boolean>>({});
+  const picked = (r: OutreachRule) => openingPicks[r.id!] ?? r.manual_default;
   const [selectedStageId, setSelectedStageId] = useState<string>("");
 
   const { activePipelines } = usePipelines();
@@ -107,6 +123,7 @@ export const AddContactModal = ({ open, onClose, onCreated }: AddContactModalPro
     setSelectedStageId("");
     setCampaignId("");
     setReferredById(null);
+    setOpeningPicks({});
   };
 
   const handleSubmit = () => {
@@ -136,6 +153,14 @@ export const AddContactModal = ({ open, onClose, onCreated }: AddContactModalPro
       },
       {
         onSuccess: (result) => {
+          const ruleIds = availableOpening.filter(picked).map((r) => r.id!);
+          if (ruleIds.length) {
+            invokeOutreach({ action: "fire-rules", lead_id: result.leadId, opportunity_id: result.opportunityId, rule_ids: ruleIds })
+              .then((r: { queued: number }) => r.queued
+                ? toast.success(`${r.queued} mensagem(ns) de abertura enviada(s).`)
+                : toast.message("Nenhuma mensagem enviada (contato sem telefone/e-mail para os destinatários)."))
+              .catch((e) => toast.error(`Contato criado, mas a mensagem falhou: ${e instanceof Error ? e.message : e}`));
+          }
           onCreated?.(result);
           resetForm();
           onClose();
@@ -404,6 +429,27 @@ export const AddContactModal = ({ open, onClose, onCreated }: AddContactModalPro
             )}
           </div>
         </div>
+
+        {availableOpening.length > 0 && (
+          <div className="space-y-2 rounded-lg border p-3">
+            <p className="text-sm font-medium">Mensagens de abertura</p>
+            {availableOpening.map((r) => (
+              <label key={r.id} className="flex items-start gap-2 text-sm">
+                <Checkbox
+                  className="mt-0.5"
+                  checked={picked(r)}
+                  onCheckedChange={(c) => setOpeningPicks((prev) => ({ ...prev, [r.id!]: c === true }))}
+                />
+                <span>
+                  {r.name}
+                  <span className="block text-xs text-muted-foreground">
+                    {EVENT_LABEL[r.event]} · {RECIPIENT_LABEL[r.recipient]} · {r.channel === "email" ? "e-mail" : "WhatsApp"}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        )}
 
         <DialogFooter className="pt-4">
           <Button type="button" variant="outline" onClick={handleClose}>

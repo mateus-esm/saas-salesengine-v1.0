@@ -23,6 +23,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { MessageTemplateField } from "@/components/outreach/MessageTemplateField";
 import { OutreachEvents } from "@/components/outreach/OutreachEvents";
+import { OutreachRules, useResendTemplates } from "@/components/outreach/OutreachRules";
+import { BroadcastPanel } from "@/components/outreach/BroadcastPanel";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { templateProblems } from "@/lib/message-variables";
 import {
@@ -100,6 +104,21 @@ export default function OutreachSettings() {
   const loadedId = useRef<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [opener, setOpener] = useState<Opener | null>(null);
+  // ?tab=sequences|broadcast abre direto na aba (link do CRM, testes).
+  const [tab, setTab] = useState(() => new URLSearchParams(window.location.search).get("tab") ?? "rules");
+  const stagesQuery = useQuery<Array<{ id: string; label: string }>>({
+    queryKey: ["outreach-stages"],
+    queryFn: async () => {
+      const [{ data: st, error }, { data: pl }] = await Promise.all([
+        supabase.from("pipeline_stages_v2").select("id, name, pipeline_id, position").is("deleted_at", null).order("position"),
+        supabase.from("pipelines").select("id, name").is("deleted_at", null),
+      ]);
+      if (error) throw error;
+      const names = new Map((pl ?? []).map((p) => [p.id as string, p.name as string]));
+      return (st ?? []).map((x) => ({ id: x.id as string, label: `${names.get(x.pipeline_id as string) ?? ""} › ${x.name}` }));
+    },
+  });
+  const resend = useResendTemplates(true);
 
   const query = useQuery<ListResponse>({
     queryKey: ["outreach-settings"],
@@ -137,6 +156,8 @@ export default function OutreachSettings() {
   }, [selectedId, selected]);
 
   const isNew = !draft.id;
+  const updateStep = (index: number, patch: Partial<OutreachSequenceDraft["steps"][number]>) =>
+    setDraft((current) => ({ ...current, steps: current.steps.map((step, position) => position === index ? { ...step, ...patch } : step) }));
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["outreach-settings"] });
   const saveSequence = useMutation({
     mutationFn: () => invokeOutreach({
@@ -200,8 +221,10 @@ export default function OutreachSettings() {
 
   const lineValue = profile.provider === "gptmaker" ? profile.channel_id : profile.solo_instance_id;
   const canSaveSequence = Boolean(
-    draft.name.trim() && draft.trigger_entry_ids.length === 1 &&
-      draft.steps.every((step) => step.message_template.trim() && templateProblems(step.message_template).length === 0),
+    draft.name.trim() && (draft.trigger_event === "stage_entered" ? !!draft.trigger_stage_id : draft.trigger_entry_ids.length >= 1) &&
+      draft.steps.every((step) => step.channel === "email"
+        ? !!step.resend_template_id || (!!step.message_template.trim() && !!step.email_subject?.trim())
+        : step.message_template.trim() && templateProblems(step.message_template).length === 0),
   );
   const entries = query.data.entries;
   const hiddenEntries = query.data.hidden_entries ?? [];
@@ -225,8 +248,18 @@ export default function OutreachSettings() {
     <div className="container mx-auto max-w-6xl space-y-6 p-6">
       <div>
         <h1 className="flex items-center gap-2 text-3xl font-bold"><MessageSquareText className="h-8 w-8" /> Outreach</h1>
-        <p className="mt-1 text-muted-foreground">Configure a regra mínima: lead entrou pela porta escolhida → envie a sequência pelo canal escolhido.</p>
+        <p className="mt-1 text-muted-foreground">Mensagens automáticas por evento, cadências de WhatsApp e e-mail, e disparos em massa — tudo saindo do Rev.</p>
       </div>
+
+      <Tabs value={tab} onValueChange={setTab}>
+        <TabsList className="flex-wrap">
+          <TabsTrigger value="rules">Mensagens automáticas</TabsTrigger>
+          <TabsTrigger value="sequences">Cadências e canal</TabsTrigger>
+          <TabsTrigger value="broadcast">Disparo em massa</TabsTrigger>
+        </TabsList>
+        <TabsContent value="rules" className="mt-4"><OutreachRules /></TabsContent>
+        <TabsContent value="broadcast" className="mt-4"><BroadcastPanel /></TabsContent>
+        <TabsContent value="sequences" className="mt-4 space-y-6">
 
       {query.data.solo_instances.length > 0 && <OutreachEvents instances={query.data.solo_instances} />}
       <Card>
@@ -408,29 +441,95 @@ export default function OutreachSettings() {
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2"><Label>Nome</Label><Input value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} /></div>
               <div className="space-y-2">
-                <Label>Porta de entrada</Label>
-                <Select value={draft.trigger_entry_ids[0] ?? "none"} onValueChange={(value) => setDraft({ ...draft, trigger_entry_ids: value === "none" ? [] : [value] })}>
-                  <SelectTrigger><SelectValue placeholder="Escolha a porta" /></SelectTrigger>
+                <Label>Quando começa</Label>
+                <Select value={draft.trigger_event} onValueChange={(trigger_event: "lead_intake" | "stage_entered") => setDraft({ ...draft, trigger_event })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="none">Selecione uma porta</SelectItem>
-                    {entries.map((entry) => <SelectItem key={entry.id} value={entry.id}>{entryLabel(entry)}</SelectItem>)}
-                    {draft.trigger_entry_ids[0] && !knownEntry(draft.trigger_entry_ids[0]) && (
-                      <SelectItem value={draft.trigger_entry_ids[0]} disabled>Porta indisponível — escolha outra</SelectItem>
-                    )}
+                    <SelectItem value="lead_intake">Lead entrou por uma porta</SelectItem>
+                    <SelectItem value="stage_entered">Negócio entrou numa etapa</SelectItem>
                   </SelectContent>
                 </Select>
+                {draft.trigger_event === "stage_entered" ? (
+                  <Select value={draft.trigger_stage_id ?? "none"} onValueChange={(v) => setDraft({ ...draft, trigger_stage_id: v === "none" ? null : v })}>
+                    <SelectTrigger><SelectValue placeholder="Etapa" /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="none">Escolha a etapa</SelectItem>
+                      {(stagesQuery.data ?? []).map((st) => <SelectItem key={st.id} value={st.id}>{st.label}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                ) : (<>
+                <Label>Portas de entrada (uma ou mais)</Label>
+                <div className="max-h-40 space-y-1 overflow-y-auto rounded-md border p-2">
+                  {entries.map((entry) => (
+                    <label key={entry.id} className="flex items-center gap-2 text-sm">
+                      <Checkbox
+                        checked={draft.trigger_entry_ids.includes(entry.id)}
+                        onCheckedChange={(checked) => setDraft({
+                          ...draft,
+                          trigger_entry_ids: checked
+                            ? [...draft.trigger_entry_ids, entry.id]
+                            : draft.trigger_entry_ids.filter((id) => id !== entry.id),
+                        })}
+                      />
+                      {entryLabel(entry)}
+                    </label>
+                  ))}
+                  {draft.trigger_entry_ids.filter((id) => !knownEntry(id)).map((id) => (
+                    <label key={id} className="flex items-center gap-2 text-sm text-amber-700">
+                      <Checkbox checked onCheckedChange={() => setDraft({ ...draft, trigger_entry_ids: draft.trigger_entry_ids.filter((x) => x !== id) })} />
+                      Porta indisponível — desmarque
+                    </label>
+                  ))}
+                </div>
+                </>)}
                 {hiddenNote}
               </div>
             </div>
 
             <div className="space-y-3">
-              <div className="flex items-center justify-between"><div><h3 className="font-medium">Mensagens</h3><p className="text-sm text-muted-foreground">O offset é contado desde a entrada do lead.</p></div><Button variant="outline" onClick={() => setDraft({ ...draft, steps: [...draft.steps, { position: draft.steps.length, offset_minutes: (draft.steps.at(-1)?.offset_minutes ?? 0) + 1440, message_template: "" }] })}><Plus className="mr-2 h-4 w-4" />Mensagem</Button></div>
+              <div className="flex items-center justify-between"><div><h3 className="font-medium">Mensagens</h3><p className="text-sm text-muted-foreground">O offset é contado desde a entrada do lead.</p></div><Button variant="outline" onClick={() => setDraft({ ...draft, steps: [...draft.steps, { position: draft.steps.length, offset_minutes: (draft.steps.at(-1)?.offset_minutes ?? 0) + 1440, message_template: "", channel: "whatsapp" as const }] })}><Plus className="mr-2 h-4 w-4" />Mensagem</Button></div>
               {draft.steps.map((step, index) => (
                 <div key={index} className="rounded-lg border p-4">
                   <div className="mb-3 flex items-center justify-between"><div className="flex items-center gap-2 font-medium"><Clock3 className="h-4 w-4" />Passo {index + 1}</div>{draft.steps.length > 1 && <Button size="icon" variant="ghost" aria-label={`Remover passo ${index + 1}`} onClick={() => setDraft({ ...draft, steps: reindexSteps(draft.steps.filter((_, position) => position !== index)) })}><Trash2 className="h-4 w-4" /></Button>}</div>
                   <div className="grid gap-3 md:grid-cols-[160px_1fr]">
-                    <div className="space-y-2"><Label>Offset (minutos)</Label><Input type="number" min={0} value={step.offset_minutes} onChange={(event) => setDraft({ ...draft, steps: draft.steps.map((current, position) => position === index ? { ...current, offset_minutes: Number(event.target.value) } : current) })} /></div>
-                    <div className="space-y-2"><Label htmlFor={`step-${index}-message`}>Texto</Label><MessageTemplateField id={`step-${index}-message`} value={step.message_template} tenantName={tenantName} placeholder="Oi {{lead.first_name}}, aqui é da {{tenant.name}}…" onChange={(message_template) => setDraft({ ...draft, steps: draft.steps.map((current, position) => position === index ? { ...current, message_template } : current) })} /></div>
+                    <div className="space-y-2"><Label>Enviar após (minutos)</Label><Input type="number" min={0} value={step.offset_minutes} onChange={(event) => setDraft({ ...draft, steps: draft.steps.map((current, position) => position === index ? { ...current, offset_minutes: Number(event.target.value) } : current) })} /></div>
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <Select value={step.channel ?? "whatsapp"} onValueChange={(channel: "whatsapp" | "email") => updateStep(index, { channel })}>
+                          <SelectTrigger className="w-48"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="whatsapp">WhatsApp</SelectItem>
+                            <SelectItem value="email" disabled={resend.data?.connected === false}>E-mail (Resend)</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <span className="text-xs text-muted-foreground">Dia {Math.floor(step.offset_minutes / 1440)}{step.offset_minutes % 1440 ? ` + ${step.offset_minutes % 1440} min` : ""}</span>
+                        {(step.channel ?? "whatsapp") === "whatsapp" && (
+                          <label className="flex items-center gap-2 text-sm"><Switch checked={step.start_button === true} onCheckedChange={(start_button) => updateStep(index, { start_button })} />Botão de atendimento</label>
+                        )}
+                      </div>
+                      {step.channel === "email" ? (
+                        <div className="space-y-2">
+                          <div className="grid gap-2 md:grid-cols-2">
+                            <Input placeholder="Assunto" value={step.email_subject ?? ""} onChange={(e) => updateStep(index, { email_subject: e.target.value })} />
+                            <Select value={step.resend_template_id ?? "none"} onValueChange={(v) => updateStep(index, { resend_template_id: v === "none" ? null : v })}>
+                              <SelectTrigger><SelectValue placeholder="Template" /></SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="none">Sem template — texto abaixo</SelectItem>
+                                {(resend.data?.templates ?? []).map((t) => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}
+                                {step.resend_template_id && !(resend.data?.templates ?? []).some((t) => t.id === step.resend_template_id) && (
+                                  <SelectItem value={step.resend_template_id}>{step.resend_template_id}</SelectItem>
+                                )}
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          {!step.resend_template_id && (
+                            <Textarea rows={6} value={step.message_template} placeholder="Olá, {{lead.first_name}}! (variáveis: lead.*, owner.*, deal.*, proposta.*, tenant.name)" onChange={(e) => updateStep(index, { message_template: e.target.value })} />
+                          )}
+                        </div>
+                      ) : (
+                        <MessageTemplateField id={`step-${index}-message`} value={step.message_template} tenantName={tenantName} placeholder="Oi {{lead.first_name}}, aqui é da {{tenant.name}}…" onChange={(message_template) => updateStep(index, { message_template })} />
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}
@@ -439,6 +538,8 @@ export default function OutreachSettings() {
           </CardContent>
         </Card>
       </div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

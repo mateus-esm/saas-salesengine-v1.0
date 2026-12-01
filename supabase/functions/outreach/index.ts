@@ -14,6 +14,7 @@ import {
   loadTeamEntries,
 } from "../_shared/outreach/entries.ts";
 import { listEngineChannels } from "../_shared/outreach/gptmaker.ts";
+import { handleMessagingAction } from "../_shared/outreach/messaging-api.ts";
 import { HttpError, resolveCaller } from "../_shared/tenant-auth.ts";
 
 const corsHeaders = {
@@ -460,6 +461,10 @@ serve(async (req) => {
       if (error) throw error;
       return json({ lead_id: leadId, enrollments: enrollments ?? [] });
     }
+
+    // Sprint 19 — mensagens automáticas, disparo em massa, e-mail, Resend.
+    const handled = await handleMessagingAction(supabase, caller, action, body);
+    if (handled !== undefined) return json(handled);
 
     throw new HttpError("Ação de outreach inválida", 400, "invalid_action");
   } catch (error) {

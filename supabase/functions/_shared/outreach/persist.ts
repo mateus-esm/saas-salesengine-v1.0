@@ -16,6 +16,9 @@ export async function persistDeliveredMessage(
     text: string;
     line: OutreachLine;
     delivery: DeliveryResult;
+    /** Sprint 19 — mensagem da fila (regra/disparo): outro rótulo na timeline. */
+    activity?: { tipo: string; descricao: string; metadata?: Record<string, unknown> };
+    openedVia?: string;
   },
 ): Promise<string> {
   const now = new Date().toISOString();
@@ -33,7 +36,9 @@ export async function persistDeliveredMessage(
 
   const patch: Record<string, unknown> = { last_message_at: now };
   // Follow-up agendado não reescreve como a conversa foi aberta; cadência mantém o comportamento.
-  if (!input.followupId || !existing?.opened_via) patch.opened_via = "cadence";
+  if (!input.followupId || !existing?.opened_via) {
+    patch.opened_via = input.openedVia && existing?.opened_via ? existing.opened_via : (input.openedVia ?? "cadence");
+  }
   if (!existing?.opened_at) patch.opened_at = now;
   if (input.line.provider === "gptmaker") {
     patch.provider_channel_id = input.line.lineId;
@@ -81,7 +86,14 @@ export async function persistDeliveredMessage(
   if (messageError) throw messageError;
 
   const { error: activityError } = await supabase.from("lead_activities")
-    .insert({
+    .insert(input.activity
+      ? {
+        lead_id: input.leadId,
+        tipo: input.activity.tipo,
+        descricao: input.activity.descricao,
+        metadata: { provider: input.line.provider, line_key: input.line.key, ...(input.activity.metadata ?? {}) },
+      }
+      : {
       lead_id: input.leadId,
       tipo: "cadence_message_sent",
       descricao: input.followupId

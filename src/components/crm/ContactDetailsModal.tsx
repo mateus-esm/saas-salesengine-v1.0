@@ -45,6 +45,7 @@ import { toast } from "sonner";
 
 import type { Lead, ContactType, OriginCategory } from "@/types/crm";
 import { LeadOpportunitiesSection } from "./LeadOpportunitiesSection";
+import { LeadOutreachPanel } from "@/components/outreach/LeadOutreachPanel";
 import { OriginBlock } from "./attribution/OriginBlock";
 import { DynamicFieldRenderer } from "./DynamicFieldRenderer";
 import { CompanySection } from "./companies/CompanySection";
@@ -516,6 +517,9 @@ export const ContactDetailsModal = ({
                 <div className="pt-4 border-t border-border">
                   {lead?.id && <LeadOpportunitiesSection leadId={lead.id} />}
                 </div>
+
+                {/* Sprint 19 — cadências, e-mail e mensagens do Rev. */}
+                {lead?.id && <div className="pt-4"><LeadOutreachPanel leadId={lead.id} /></div>}
               </div>
             </ScrollArea>
           </div>

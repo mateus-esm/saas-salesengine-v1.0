@@ -134,6 +134,11 @@ function extractTextFromMessage(message: Record<string, unknown> | undefined): s
   if (doc?.caption) return doc.caption.trim()
   const ext = message.extendedTextMessage as { text?: string } | undefined
   if (ext?.text) return ext.text.trim()
+  // Sprint 19 — toque num botão de resposta (sendButtons) ou numa lista.
+  const btn = message.buttonsResponseMessage as { selectedDisplayText?: string; selectedButtonId?: string } | undefined
+  if (btn?.selectedDisplayText || btn?.selectedButtonId) return String(btn.selectedDisplayText || btn.selectedButtonId).trim()
+  const list = message.listResponseMessage as { title?: string; singleSelectReply?: { selectedRowId?: string } } | undefined
+  if (list?.title || list?.singleSelectReply?.selectedRowId) return String(list.title || list.singleSelectReply?.selectedRowId).trim()
   return ''
 }
 

@@ -42,6 +42,6 @@ export interface OutreachProvider {
   resolveLine(ctx: ResolveCtx): Promise<ResolveLineResult>;
   deliver(
     line: OutreachLine,
-    req: { phone: string; text: string },
+    req: { phone: string; text: string; buttons?: Array<{ id: string; text: string }> },
   ): Promise<DeliveryResult>;
 }

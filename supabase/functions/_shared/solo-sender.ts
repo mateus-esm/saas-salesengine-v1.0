@@ -228,3 +228,67 @@ export async function sendViaSolo(
     clearTimeout(timeout);
   }
 }
+
+// ---------------------------------------------------------------------------
+// Sprint 19 — mensagem com botão de resposta (Whatsmiau sendButtons)
+// ---------------------------------------------------------------------------
+
+export interface SendButtonsViaSoloArgs {
+  instanceName: string;
+  phone: string;
+  text: string;
+  buttons: Array<{ id: string; text: string }>;
+  title?: string;
+  footer?: string;
+}
+
+/**
+ * POST /v1/message/sendButtons/{instance} — botões "reply" (até 3).
+ * Quando o cliente toca, o Whatsmiau entrega um messages.upsert com
+ * messageType "buttonsResponseMessage" e message.conversation = o texto do
+ * botão: o agente recebe o texto como se o cliente tivesse digitado.
+ *
+ * Nem todo aparelho mostra botões; por isso o texto do botão vai também no
+ * corpo ("toque no botão ou responda *Solo*") e, se a API recusar, cai para
+ * texto simples com a mesma instrução.
+ */
+export async function sendButtonsViaSolo(
+  args: SendButtonsViaSoloArgs,
+): Promise<SendViaSoloResult> {
+  const baseUrl = Deno.env.get("WHATSMIAU_BASE_URL");
+  const apiKey = Deno.env.get("WHATSMIAU_API_KEY");
+  if (!baseUrl || !apiKey) {
+    return { ok: false, error: "Missing WHATSMIAU_BASE_URL or WHATSMIAU_API_KEY env vars" };
+  }
+  const buttons = args.buttons
+    .filter((b) => b.text.trim())
+    .slice(0, 3)
+    .map((b) => ({ type: "reply", displayText: b.text.trim().slice(0, 20), id: b.id }));
+  if (!buttons.length) return { ok: false, error: "Sem botões" };
+  const body: Record<string, unknown> = {
+    number: args.phone,
+    description: args.text,
+    buttons,
+  };
+  if (args.title) body.title = args.title;
+  if (args.footer) body.footer = args.footer;
+  const url = `${baseUrl.replace(/\/+$/, "")}/v1/message/sendButtons/${args.instanceName}`;
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { apikey: apiKey, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) {
+      const text = await response.text();
+      return { ok: false, error: `Solo API returned ${response.status}: ${text.substring(0, 200)}` };
+    }
+    const data = await response.json().catch(() => null);
+    const providerMessageId = data?.key?.id;
+    if (!providerMessageId) return { ok: false, error: "Solo API response missing key.id" };
+    return { ok: true, providerMessageId };
+  } catch (err) {
+    return { ok: false, error: `Solo API error: ${err instanceof Error ? err.message : String(err)}` };
+  }
+}

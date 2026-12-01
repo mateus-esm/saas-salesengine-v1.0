@@ -2,13 +2,16 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkLeadInService } from "../_shared/outreach/in-service.ts";
+import { processMessagesBatch } from "../_shared/outreach/messages.ts";
 import { persistDeliveredMessage } from "../_shared/outreach/persist.ts";
 import type { OutreachSettings } from "../_shared/outreach/providers.ts";
+import { renderTemplate, resendTemplateVariables, textToEmailHtml } from "../_shared/outreach/render.ts";
 import {
   type JobContext,
   type OutreachJob,
   processOutreachBatch,
 } from "../_shared/outreach/worker.ts";
+import { loadResend, resendGetTemplate, resendSend } from "../_shared/resend.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -31,6 +34,11 @@ serve(async (req) => {
   const body = await req.json().catch(() => ({}));
   const limit = Math.min(Math.max(Number(body?.limit) || 20, 1), 100);
 
+  // Texto do botão por equipe (o worker pega jobs de várias equipes).
+  const buttonTexts = new Map<string, string>();
+  const resendCache = new Map<string, Awaited<ReturnType<typeof loadResend>>>();
+  const templateVarsCache = new Map<string, string[] | null>();
+
   try {
     const result = await processOutreachBatch({
       supabase,
@@ -50,26 +58,24 @@ serve(async (req) => {
           settingsResult,
           teamResult,
         ] = await Promise.all([
-          supabase.from("leads").select("id, name, phone, source").eq(
+          supabase.from("leads").select("id, name, phone, source, email").eq(
             "id",
             job.lead_id,
           ).single(),
           // Follow-up agendado não tem inscrição nem passo: o texto está no job.
           isFollowup
             ? Promise.resolve({ data: null, error: null })
-            : supabase.from("cadence_enrollments").select("id, sequence_id").eq(
-              "id",
-              job.enrollment_id,
-            ).single(),
+            : supabase.from("cadence_enrollments").select(
+              "id, sequence_id, paused_channels",
+            ).eq("id", job.enrollment_id).single(),
           isFollowup
             ? Promise.resolve({ data: null, error: null })
-            : supabase.from("cadence_steps").select("message_template").eq(
-              "id",
-              job.step_id,
-            ).maybeSingle(),
+            : supabase.from("cadence_steps").select(
+              "message_template, channel, email_subject, resend_template_id, start_button",
+            ).eq("id", job.step_id).maybeSingle(),
           supabase.from("conversation_opener_settings")
             .select(
-              "provider, channel_id, solo_instance_id, send_window_start, send_window_end, timezone, max_sends_per_line_hour",
+              "provider, channel_id, solo_instance_id, send_window_start, send_window_end, timezone, max_sends_per_line_hour, start_button_text",
             )
             .eq("equipe_id", job.equipe_id)
             .maybeSingle(),
@@ -105,7 +111,9 @@ serve(async (req) => {
           send_window_end: string;
           timezone: string;
           max_sends_per_line_hour: number;
+          start_button_text: string | null;
         }>;
+        buttonTexts.set(job.equipe_id, rawSettings.start_button_text || "Iniciar atendimento");
         const provider: OutreachSettings["provider"] =
           rawSettings.provider === "solo" ? "solo" : "gptmaker";
         return {
@@ -124,6 +132,85 @@ serve(async (req) => {
             max_sends_per_line_hour: rawSettings.max_sends_per_line_hour ?? 30,
           },
           tenant: { name: teamResult.data.nome ?? null },
+        };
+      },
+      buttonText: (equipeId) => buttonTexts.get(equipeId) ?? "Iniciar atendimento",
+      deliverEmail: async (job, context) => {
+        const email = String(context.lead.email ?? "").trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          return { status: "skipped", error: "missing_email" };
+        }
+        if (!resendCache.has(job.equipe_id)) {
+          resendCache.set(job.equipe_id, await loadResend(supabase, job.equipe_id));
+        }
+        const resend = resendCache.get(job.equipe_id);
+        if (!resend) return { status: "failed", error: "Resend não conectado (Integrações)" };
+        if (!resend.settings.from) return { status: "failed", error: "Defina o remetente do Resend" };
+        // Mesmo contexto das mensagens automáticas: lead, negócio, proposta, responsável.
+        const { data: ctxData } = await supabase.rpc("outreach_lead_context", {
+          p_lead: job.lead_id,
+        });
+        const ctx = (ctxData ?? {
+          lead: { name: context.lead.name ?? "", first_name: (context.lead.name ?? "").split(" ")[0] },
+          tenant: { name: context.tenant.name ?? "" },
+        }) as Record<string, unknown>;
+        const subject = renderTemplate(context.step.email_subject, ctx) || null;
+        const text = renderTemplate(context.step.message_template, ctx);
+        const templateId = (context.step.resend_template_id ?? "").trim();
+        let template: { id: string; variables: Record<string, string> } | null = null;
+        if (templateId) {
+          let declared = templateVarsCache.get(templateId);
+          if (declared === undefined) {
+            const tpl = await resendGetTemplate(resend.apiKey, templateId).catch(() => null);
+            declared = tpl?.variables?.length ? tpl.variables : null;
+            templateVarsCache.set(templateId, declared);
+          }
+          const all = resendTemplateVariables(ctx, resend.settings.template_defaults ?? {});
+          template = {
+            id: templateId,
+            variables: declared ? Object.fromEntries(declared.map((k) => [k, all[k] ?? ""])) : all,
+          };
+        }
+        const sent = await resendSend({
+          apiKey: resend.apiKey,
+          from: resend.settings.from,
+          to: [email],
+          bcc: resend.settings.bcc ?? [],
+          replyTo: resend.settings.reply_to ?? null,
+          subject: subject ?? (template ? null : context.tenant.name ?? "Mensagem"),
+          html: template ? null : textToEmailHtml(text),
+          text: template ? null : text,
+          template,
+          idempotencyKey: `rev-job-${job.id}`,
+          tags: [{ name: "source", value: "cadence" }],
+        });
+        if (!sent.ok) {
+          return { status: "failed", error: sent.error ?? "resend_failed", retryable: sent.retryable };
+        }
+        await supabase.from("lead_activities").insert({
+          lead_id: job.lead_id,
+          tipo: "email_sent",
+          descricao: `E-mail da cadência enviado: ${subject ?? "template " + templateId}`,
+          metadata: {
+            job_id: job.id,
+            enrollment_id: job.enrollment_id,
+            sequence_id: context.enrollment?.sequence_id ?? null,
+            step_position: job.step_position,
+            resend_id: sent.id,
+          },
+        });
+        return {
+          status: "sent",
+          result: {
+            provider: "resend",
+            line_key: "resend:" + job.equipe_id,
+            rendered_message: template ? JSON.stringify(template.variables) : text,
+            provider_status: sent.status,
+            provider_response: { id: sent.id },
+            provider_message_id: sent.id,
+            provider_chat_id: null,
+            conversation_id: null,
+          },
         };
       },
       isSuspended: async (equipeId) => {
@@ -182,7 +269,15 @@ serve(async (req) => {
           delivery,
         }),
     }, limit);
-    return json({ success: true, ...result });
+
+    // Sprint 19 — fila de mensagens automáticas, disparos e e-mails avulsos.
+    let messages = { claimed: 0, sent: 0, failed: 0 };
+    try {
+      messages = await processMessagesBatch(supabase, limit);
+    } catch (error) {
+      console.error("[outreach-worker] fila de mensagens:", error);
+    }
+    return json({ success: true, ...result, messages });
   } catch (error) {
     console.error("[outreach-worker] falha no lote:", error);
     return json({

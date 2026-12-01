@@ -68,6 +68,7 @@ import { canRecordOutcome, outcomeLabel } from "@/lib/meetingOutcome";
 import { DealItemsSection } from "./deal/DealItemsSection";
 import { DealRevenueSection } from "./deal/DealRevenueSection";
 import { DealArtifactsSection } from "./deal/DealArtifactsSection";
+import { LeadOutreachPanel } from "@/components/outreach/LeadOutreachPanel";
 import { OriginBlock } from "./attribution/OriginBlock";
 import { DealCopilotPanel } from "./copilot/DealCopilotPanel";
 import { SyncButton } from "./copilot/SyncButton";
@@ -391,6 +392,9 @@ export const OpportunityDetailModal = ({
 
                   {/* Sprint 11 · T40 — proposals, contracts and documents held by the deal. */}
                   <DealArtifactsSection opportunityId={opportunity.id} open={open} onDealMoved={handleStageChange} />
+
+                  {/* Sprint 19 — cadências (pausar WhatsApp/e-mail), e-mail pelo Resend e mensagens do Rev. */}
+                  {open && opportunity.lead_id && <LeadOutreachPanel leadId={opportunity.lead_id} opportunityId={opportunity.id} />}
 
                   {hasCustomFields && (
                     <div className="space-y-3 pt-1">
