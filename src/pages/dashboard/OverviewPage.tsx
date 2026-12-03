@@ -148,7 +148,7 @@ export default function OverviewPage() {
             key={id}
             label="Reuniões realizadas"
             value={formatInt(o?.meetings_done)}
-            hint={`${formatRate(o?.show_rate)} de comparecimento`}
+            hint={o?.show_rate == null ? "Comparecimento sem base de cálculo" : `${formatRate(o.show_rate)} de comparecimento às agendadas`}
             icon={CalendarCheck}
           />
         );
