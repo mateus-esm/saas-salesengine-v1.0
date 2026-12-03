@@ -18,6 +18,7 @@ const sb = supabase as any;
 const TABLE = "pipelines";
 
 interface PipelineRow {
+  dashboard_sources?: Pipeline["dashboard_sources"];
   id: string;
   equipe_id: string;
   name: string;
@@ -40,6 +41,7 @@ interface PipelineRow {
 // loss dialog and the stages editor always saw an empty list (0 of 504 lost deals
 // had a reason in 11/09, with 7 pipelines configured).
 export const normalizePipeline = (row: PipelineRow): Pipeline => ({
+  dashboard_sources: row.dashboard_sources,
   id: row.id,
   equipe_id: row.equipe_id,
   name: row.name,

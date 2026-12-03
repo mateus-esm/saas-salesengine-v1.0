@@ -21,6 +21,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { Clock, GripVertical, Loader2, MessageSquare, Plus, RefreshCw, Repeat, Trash2, Webhook, X } from "lucide-react";
 
 import { DraftField } from "@/components/crm/pipeline-settings/DraftField";
+import { DashboardSourcesEditor } from "./DashboardSourcesEditor";
 import { useDraftValue } from "@/components/crm/pipeline-settings/useDraftValue";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -243,9 +244,9 @@ export const StagesEditor = ({ pipelineId }: StagesEditorProps) => {
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
         <p className="text-xs text-muted-foreground">
           {mapped} de {stages.length} etapas com significado definido.{" "}
-          {mapped === 0 && (
+          {mapped === 0 && !Object.keys(pipeline?.dashboard_sources ?? {}).length && (
             <span className="text-amber-600 dark:text-amber-400">
-              Sem isso o dashboard nao tem como calcular o funil.
+              Defina os marcos das etapas ou escolha as fontes dos indicadores abaixo.
             </span>
           )}
         </p>
@@ -269,6 +270,8 @@ export const StagesEditor = ({ pipelineId }: StagesEditorProps) => {
         dashboard com o mapa atual &mdash; inclusive para tras. Seguro rodar quantas vezes
         quiser: rodar duas vezes seguidas nao muda nada.
       </p>
+
+      {pipeline?.dashboard_sources && <DashboardSourcesEditor key={pipeline.id} pipeline={pipeline} />}
 
       {/* Motivos de perda */}
       <div className="space-y-2 border-t border-border pt-3">
@@ -559,7 +562,7 @@ const SortableStageRow = ({ stage, pipelineStages, onChange, onDelete }: Sortabl
           >
             <SelectTrigger
               className="h-8 w-[172px] shrink-0 text-xs"
-              title="O que chegar nesta etapa significa no funil. Sem isso o dashboard não sabe qual coluna é 'proposta enviada'."
+              title="Marco registrado ao entrar nesta etapa."
             >
               <SelectValue />
             </SelectTrigger>

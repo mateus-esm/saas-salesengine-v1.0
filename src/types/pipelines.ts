@@ -94,7 +94,14 @@ export interface StageWebhookTrigger {
 export type OpportunityStatus = "open" | "won" | "lost";
 export type LeadOrigin = "whatsapp" | "manual" | "web" | "import" | string;
 
+export type DashboardSource =
+  | { kind: "manual" }
+  | { kind: "agenda" }
+  | { kind: "field"; flag: string; date: string }
+  | { kind: "action"; table: string; action: string };
+
 export interface Pipeline {
+  dashboard_sources?: Record<string, DashboardSource>;
   id: string;
   equipe_id: string;
   name: string;
