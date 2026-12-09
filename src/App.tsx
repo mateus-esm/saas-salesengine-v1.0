@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
+import { forcedThemeFor } from "@/lib/routeTheme";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { TenantProvider } from "@/contexts/TenantContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
@@ -69,7 +70,13 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TenantProvider>
       <AuthProvider>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          // Sprint 19 · Rev 2 — documentos abertos por link são sempre claros.
+          forcedTheme={forcedThemeFor(window.location.pathname)}
+        >
           <TooltipProvider>
             <Toaster />
             <Sonner />
