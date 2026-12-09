@@ -4,7 +4,7 @@ import { render, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 const mocks = vi.hoisted(() => ({
-  tenant: { id: "default", name: "Rev", description: "Seu motor de receita", primaryColor: "14 100% 56%" },
+  tenant: { id: "default", name: "Rev", description: "Seu motor de receita", primaryColor: "11.2 100% 55.9%" },
   signIn: vi.fn(),
 }));
 
@@ -18,7 +18,7 @@ const renderLogin = () => render(<MemoryRouter><Login /></MemoryRouter>);
 
 describe("Login · Rev 2", () => {
   beforeEach(() => {
-    mocks.tenant = { id: "default", name: "Rev", description: "Seu motor de receita", primaryColor: "14 100% 56%" };
+    mocks.tenant = { id: "default", name: "Rev", description: "Seu motor de receita", primaryColor: "11.2 100% 55.9%" };
     mocks.signIn.mockReset();
   });
 
@@ -45,7 +45,7 @@ describe("Login · Rev 2", () => {
   });
 
   it("num nicho, o nome do ambiente aparece sem trocar a marca", () => {
-    mocks.tenant = { id: "solon", name: "Solon", description: "Máquina de Vendas para Energia Solar", primaryColor: "14 100% 56%" };
+    mocks.tenant = { id: "solon", name: "Solon", description: "Máquina de Vendas para Energia Solar", primaryColor: "11.2 100% 55.9%" };
     const { getByText, getAllByRole } = renderLogin();
     expect(getByText("Ambiente Solon")).toBeTruthy();
     expect(getAllByRole("img", { name: "Rev" }).length).toBeGreaterThan(0);

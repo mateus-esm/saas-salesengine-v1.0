@@ -262,7 +262,7 @@ export function ChatListItem({
         <div className="flex items-center gap-2 mt-2">
           {/* Status Badge */}
           {session.status === "bot_handling" ? (
-            <Badge variant="secondary" className="gap-1 text-xs bg-primary/10 text-[hsl(14_85%_38%)] dark:text-rev-copilot ring-1 ring-primary/25">
+            <Badge variant="secondary" className="gap-1 text-xs bg-primary/10 text-[hsl(11_85%_38%)] dark:text-rev-copilot ring-1 ring-primary/25">
               <RevSymbol size={12} lead="copilot" />
               {session.agentName || 'Rev Copilot'}
             </Badge>

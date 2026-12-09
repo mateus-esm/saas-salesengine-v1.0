@@ -28,7 +28,7 @@ export const BRAND = {
   site: "revbysolo.com",
   handle: "@revbysolo",
   /**
-   * Laranja Rev. É `--primary: 14 100% 56%` de src/index.css convertido para
+   * Laranja Rev. É `--primary: 11.2 100% 55.9%` de src/index.css convertido para
    * hex — o app e o e-mail usam literalmente a mesma cor.
    */
   color: "#FF481E",

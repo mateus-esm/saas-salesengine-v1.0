@@ -27,7 +27,7 @@
     --popover-foreground: 0 0% 8%;
 
     /* Laranja Rev #FF481E — marca, Copilot e ação principal */
-    --primary: 14 100% 56%;
+    --primary: 11.2 100% 55.9%;
     --primary-foreground: 0 0% 8%;
 
     --secondary: 240 5% 92%;
@@ -46,12 +46,12 @@
 
     --border: 240 5% 86%;
     --input: 240 3% 58%;             /* >= 3:1 no card (WCAG 1.4.11) */
-    --ring: 14 100% 56%;
+    --ring: 11.2 100% 55.9%;
 
     --radius: 0.625rem;
 
     /* Rev 2 · paleta */
-    --rev-orange: 14 100% 56%;       /* #FF481E */
+    --rev-orange: 11.2 100% 55.9%;       /* #FF481E */
     --rev-graphite: 0 0% 8%;         /* #141414 */
     --rev-human: 0 0% 100%;          /* "Sua vez" */
     --rev-automation: 240 3% 37%;    /* #5C5C61 */
@@ -60,12 +60,12 @@
     --rev-copilot-text: 11 100% 70%; /* #FF8468 — texto do Copilot no escuro */
 
     /* Legado: nomes antigos apontam para a paleta Rev */
-    --solar-orange: 14 100% 56%;
+    --solar-orange: 11.2 100% 55.9%;
     --solar-yellow: 48 89% 54%;
     --deep-black: 0 0% 8%;
     --soft-gray: 240 5% 95%;
     --header-bg: 0 0% 100%;
-    --solo-orange: 14 100% 56%;      /* = Laranja Rev */
+    --solo-orange: 11.2 100% 55.9%;      /* = Laranja Rev */
     --solo-yellow: 48 89% 54%;       /* #F2CD1F — só campanhas */
     --solo-red: 8 59% 38%;
 
@@ -79,12 +79,12 @@
 
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 0 0% 8%;
-    --sidebar-primary: 14 100% 56%;
+    --sidebar-primary: 11.2 100% 55.9%;
     --sidebar-primary-foreground: 0 0% 8%;
     --sidebar-accent: 240 5% 94%;
     --sidebar-accent-foreground: 0 0% 8%;
     --sidebar-border: 240 5% 86%;
-    --sidebar-ring: 14 100% 56%;
+    --sidebar-ring: 11.2 100% 55.9%;
 
     /* Aletas (IDV §6): barras no ângulo do rotor, em ordem de ignição */
     --rev-fin-angle: -20deg;
@@ -102,7 +102,7 @@
     --popover: 240 4% 10%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 14 100% 56%;
+    --primary: 11.2 100% 55.9%;
     --primary-foreground: 0 0% 8%;
 
     --secondary: 240 4% 14%;         /* #232326 */
@@ -120,7 +120,7 @@
 
     --border: 240 4% 21%;            /* ~#333337: >= 1.35:1 no card */
     --input: 240 2% 44%;             /* >= 3:1 no card */
-    --ring: 14 100% 56%;
+    --ring: 11.2 100% 55.9%;
 
     --soft-gray: 240 4% 14%;
     --header-bg: 240 4% 10%;
@@ -130,12 +130,12 @@
 
     --sidebar-background: 0 0% 8%;   /* Grafite #141414 */
     --sidebar-foreground: 0 0% 96%;
-    --sidebar-primary: 14 100% 56%;
+    --sidebar-primary: 11.2 100% 55.9%;
     --sidebar-primary-foreground: 0 0% 8%;
     --sidebar-accent: 240 4% 13%;
     --sidebar-accent-foreground: 0 0% 98%;
     --sidebar-border: 240 4% 21%;
-    --sidebar-ring: 14 100% 56%;
+    --sidebar-ring: 11.2 100% 55.9%;
   }
 }
 
@@ -182,7 +182,7 @@
   
   /* Degradê Solo: só campanhas e eventos, nunca no produto (IDV Rev 2). */
   .rev-campaign-gradient {
-    background: linear-gradient(90deg, hsl(14 100% 56%), hsl(48 89% 54%));
+    background: linear-gradient(90deg, hsl(11.2 100% 55.9%), hsl(48 89% 54%));
   }
 
   .glow-orange {

@@ -219,7 +219,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
 
           {/* AI label */}
           {isAI && (
-            <p className="text-[10px] font-medium mb-1 uppercase tracking-wider text-[hsl(14_85%_40%)] dark:text-rev-copilot">
+            <p className="text-[10px] font-medium mb-1 uppercase tracking-wider text-[hsl(11_85%_40%)] dark:text-rev-copilot">
               {message.senderName || 'Rev Copilot'}
             </p>
           )}

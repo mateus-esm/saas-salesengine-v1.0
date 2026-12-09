@@ -30,7 +30,7 @@ export const tenants: Record<TenantId, TenantConfig> = {
     domain: 'advai.soloventures.com.br',
     logo: '/rev-icon-512.png',
     logoLight: '/rev-icon-512.png',
-    primaryColor: '14 100% 56%', // Laranja Rev
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Assistente Jurídico Inteligente',
     customFields: [
       { key: 'numero_processo', label: 'Número do Processo', type: 'text', placeholder: '0000000-00.0000.0.00.0000' },
@@ -44,7 +44,7 @@ export const tenants: Record<TenantId, TenantConfig> = {
     domain: 'solon.soloventures.com.br',
     logo: '/rev-icon-512.png',
     logoLight: '/rev-icon-512.png',
-    primaryColor: '14 100% 56%', // Laranja Rev
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Máquina de Vendas para Energia Solar',
     customFields: [
       { key: 'consumo_medio', label: 'Consumo Médio (kWh)', type: 'number', placeholder: 'Ex: 500' },
@@ -59,7 +59,7 @@ export const tenants: Record<TenantId, TenantConfig> = {
     domain: 'cb.soloventures.com.br',
     logo: '/rev-icon-512.png',
     logoLight: '/rev-icon-512.png',
-    primaryColor: '14 100% 56%', // Laranja Rev
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Agente de Suporte do Cinemas Benfica',
     customFields: [
       { key: 'filme_interesse', label: 'Filme de Interesse', type: 'text', placeholder: 'Nome do filme' },
@@ -73,7 +73,7 @@ export const tenants: Record<TenantId, TenantConfig> = {
     domain: 'nutria.soloventures.com.br',
     logo: '/rev-icon-512.png',
     logoLight: '/rev-icon-512.png',
-    primaryColor: '14 100% 56%', // Laranja Rev
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Máquina de Vendas para Nutricionistas',
     customFields: [
       { key: 'objetivo', label: 'Objetivo', type: 'select', options: ['Emagrecimento', 'Ganho de Massa', 'Reeducação Alimentar', 'Saúde Geral', 'Outro'] },
@@ -87,7 +87,7 @@ export const tenants: Record<TenantId, TenantConfig> = {
     domain: 'imob.soloventures.com.br',
     logo: '/rev-icon-512.png',
     logoLight: '/rev-icon-512.png',
-    primaryColor: '14 100% 56%', // Laranja Rev
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Máquina de Vendas para Imobiliárias',
     customFields: [
       { key: 'tipo_imovel', label: 'Tipo de Imóvel', type: 'select', options: ['Apartamento', 'Casa', 'Terreno', 'Comercial', 'Rural'] },
@@ -102,7 +102,7 @@ export const tenants: Record<TenantId, TenantConfig> = {
     domain: 'bmg.soloventures.com.br',
     logo: '/rev-icon-512.png',
     logoLight: '/rev-icon-512.png',
-    primaryColor: '14 100% 56%', // Laranja Rev
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Máquina de Vendas Automatizada',
     customFields: [],
   },
@@ -113,7 +113,7 @@ export const tenants: Record<TenantId, TenantConfig> = {
     domain: 'leadland.soloventures.com.br',
     logo: '/rev-icon-512.png',
     logoLight: '/rev-icon-512.png',
-    primaryColor: '14 100% 56%', // Laranja Rev
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Máquina de Vendas Automatizada',
     customFields: [],
   },
@@ -124,7 +124,7 @@ export const tenants: Record<TenantId, TenantConfig> = {
     domain: 'rev.soloventures.com.br',
     logo: '/rev-icon-512.png',
     logoLight: '/rev-icon-512.png',
-    primaryColor: '14 100% 56%', // Laranja Rev
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Seu motor de receita',
     customFields: [],
   },

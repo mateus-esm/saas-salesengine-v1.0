@@ -2,7 +2,7 @@
 import { contrastRatio, pickForeground } from "./contrast";
 
 /** Laranja Rev #FF481E. */
-export const REV_ORANGE = "14 100% 56%";
+export const REV_ORANGE = "11.2 100% 55.9%";
 /** Grafite #141414: base e texto sobre o laranja (5,4:1). */
 export const GRAPHITE = "0 0% 8%";
 /** O laranja Solo anterior ao Rev 2; ainda gravado em niches.primary_color. */

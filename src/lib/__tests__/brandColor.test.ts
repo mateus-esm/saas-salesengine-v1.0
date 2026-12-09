@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { contrastRatio } from "../contrast";
+import { readFileSync } from "node:fs";
+import { contrastRatio, hslToRgb } from "../contrast";
 import { REV_ORANGE, GRAPHITE, resolvePrimary, foregroundFor } from "../brandColor";
 
 // Sprint 19 · Rev 2 — a cor de nicho gravada no banco ainda é o laranja Solo
@@ -18,8 +19,17 @@ describe("brandColor", () => {
   it("cor própria de nicho é respeitada", () => {
     expect(resolvePrimary("221 83% 40%")).toBe("221 83% 40%");
   });
-  it("Laranja Rev é #FF481E", () => {
-    expect(REV_ORANGE).toBe("14 100% 56%");
+  it("Laranja Rev é exatamente #FF481E", () => {
+    expect(hslToRgb(REV_ORANGE).map(Math.round)).toEqual([0xff, 0x48, 0x1e]);
+  });
+
+  it("todo laranja Rev do index.css é o mesmo token", () => {
+    const css = readFileSync("src/index.css", "utf8");
+    for (const v of ["primary", "ring", "rev-orange", "solo-orange", "sidebar-primary"]) {
+      for (const m of css.matchAll(new RegExp(`--${v}:\\s*([^;]+);`, "g"))) {
+        expect(m[1].trim()).toBe(REV_ORANGE);
+      }
+    }
   });
   it("texto sobre o Laranja Rev é grafite e passa 4.5:1", () => {
     expect(foregroundFor(REV_ORANGE)).toBe(GRAPHITE);

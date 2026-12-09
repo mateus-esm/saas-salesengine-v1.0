@@ -49,11 +49,11 @@ describe("marca", () => {
   });
 
   it("o laranja da marca é o mesmo --primary do app", () => {
-    // Sprint 19 · Rev 2 — Laranja Rev #FF481E = hsl(14 100% 56%) em
+    // Sprint 19 · Rev 2 — Laranja Rev #FF481E = hsl(11.2 100% 55.9%) em
     // src/index.css. Se alguém mudar o token e esquecer o e-mail, o e-mail
     // passa a chegar com uma cor que não é a do produto.
     const css = readFileSync("src/index.css", "utf8");
-    expect(css).toMatch(/--primary:\s*14\s+100%\s+56%/);
+    expect(css).toMatch(/--primary:\s*11\.2\s+100%\s+55\.9%/);
     expect(BRAND.color.toUpperCase()).toBe("#FF481E");
     expect(BRAND.graphite.toUpperCase()).toBe("#141414");
   });
