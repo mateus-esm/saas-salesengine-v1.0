@@ -118,13 +118,7 @@ export function CRMContextPanel({
       <div className="flex-1 min-h-0 overflow-y-auto px-3 pt-3 pb-2 space-y-3">
       {/* SECTION 1 · Lead Identity */}
       <Card className="overflow-hidden">
-        <div
-          className="h-[2px] w-full"
-          style={{
-            background:
-              "linear-gradient(90deg, hsla(14,100%,56%,0.6), hsla(48,91%,53%,0.4), hsla(14,100%,56%,0.6))",
-          }}
-        />
+        <div className="h-[2px] w-full bg-primary/60" />
         <CardHeader className="p-3 pb-2">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">

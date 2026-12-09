@@ -4,7 +4,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  Bot,
   Hand,
   User,
   ChevronLeft,
@@ -30,6 +29,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { RevSymbol } from "@/components/brand/RevSymbol";
 import { cn } from "@/lib/utils";
 import { buildChatOwnership } from "@/lib/chatOwnership";
 
@@ -126,7 +126,7 @@ export function ConversationHeader({
                   className="object-cover"
                 />
               )}
-              <AvatarFallback className="bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-slate-400 font-medium ring-1 ring-orange-500/30">
+              <AvatarFallback className="bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-slate-400 font-medium ring-1 ring-border">
                 {initials}
               </AvatarFallback>
             </Avatar>
@@ -180,10 +180,7 @@ export function ConversationHeader({
       <div className="flex shrink-0 items-center gap-2">
         {/* Quick Actions Area */}
         <div
-          className="hidden md:flex items-center gap-2 mr-2 pr-2 border-r"
-          style={{
-            borderImage: "linear-gradient(180deg, hsla(14,100%,56%,0.25), hsla(48,91%,53%,0.14)) 1",
-          }}
+          className="hidden md:flex items-center gap-2 mr-2 pr-2 border-r border-border"
         >
 
           {/* Sync Chat History Button */}
@@ -305,7 +302,7 @@ export function ConversationHeader({
             </>
           ) : (
             <>
-              <Bot className="h-4 w-4" />
+              <RevSymbol size={16} lead="copilot" />
               <span className="hidden sm:inline">Devolver Controle ao Agente</span>
             </>
           )}

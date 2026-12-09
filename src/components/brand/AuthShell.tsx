@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { useTenant } from "@/contexts/TenantContext";
 import { BRAND } from "@/config/brand";
 import { RevLogo } from "./RevLogo";
-import { RevPresence, type CopilotState } from "./RevPresence";
+import { RevPresence } from "./RevPresence";
+import type { CopilotState } from "./copilotState";
 import { RevFins } from "./RevFins";
 import { PoweredBySolo } from "./PoweredBySolo";
 

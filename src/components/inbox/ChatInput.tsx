@@ -201,10 +201,7 @@ export function ChatInput({ onSend, disabled, placeholder = "Digite sua mensagem
       )}
 
       <div
-        className="flex items-end gap-2 bg-white dark:bg-zinc-900/60 rounded-md p-2 shadow-sm border"
-        style={{
-          borderImage: "linear-gradient(90deg, hsla(14,100%,56%,0.25), hsla(48,91%,53%,0.14), hsla(14,100%,56%,0.25)) 1",
-        }}
+        className="flex items-end gap-2 bg-card rounded-md p-2 shadow-sm border border-border focus-within:border-primary/50 transition-colors"
       >
         {/* Hidden File Input */}
         <input

@@ -8,8 +8,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Bot, User, Globe, MessageCircle, MoreVertical, Archive, ArchiveRestore, Trash2 } from "lucide-react";
+import { User, Globe, MessageCircle, MoreVertical, Archive, ArchiveRestore, Trash2 } from "lucide-react";
 import { ChatSession, ConversationStatus } from "@/types/chat";
+import { RevSymbol } from "@/components/brand/RevSymbol";
 import { cn } from "@/lib/utils";
 import { isToday, isYesterday, format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -262,7 +263,7 @@ export function ChatListItem({
           {/* Status Badge */}
           {session.status === "bot_handling" ? (
             <Badge variant="secondary" className="gap-1 text-xs bg-primary/10 text-[hsl(14_85%_38%)] dark:text-rev-copilot ring-1 ring-primary/25">
-              <Bot className="h-3 w-3" />
+              <RevSymbol size={12} lead="copilot" />
               {session.agentName || 'Rev Copilot'}
             </Badge>
           ) : session.status === "human_handling" ? (

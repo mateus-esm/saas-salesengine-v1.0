@@ -3,7 +3,8 @@ import { render } from "@testing-library/react";
 import { RevLogo } from "../RevLogo";
 import { RevSymbol } from "../RevSymbol";
 import { RevFins } from "../RevFins";
-import { RevPresence, copilotStateFor } from "../RevPresence";
+import { RevPresence } from "../RevPresence";
+import { copilotStateFor } from "../copilotState";
 import { PoweredBySolo } from "../PoweredBySolo";
 
 describe("Rev 2 · componentes da marca", () => {

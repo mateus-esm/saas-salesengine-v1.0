@@ -133,7 +133,7 @@ const Home = () => {
   return (
     <div className="flex-1 flex flex-col bg-background overflow-y-auto">
       {/* Sprint 11 · T68 — with the Copilot on, the app opens on the conversation
-          ("Entenda como está sua máquina de receita"); the modules stay below. */}
+          ("Entenda como está seu motor de receita"); the modules stay below. */}
       {equipe?.is_crm_agent_enabled ? (
         <CopilotHome />
       ) : (
