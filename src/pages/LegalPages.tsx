@@ -2,6 +2,8 @@
 // O Meta exige as duas URLs para publicar o app (modo Live). Texto-base: revisar com o jurídico.
 
 import type { ReactNode } from "react";
+import { RevLogo } from "@/components/brand/RevLogo";
+import { PoweredBySolo } from "@/components/brand/PoweredBySolo";
 
 const CONTACT = "suporte@soloventures.com.br";
 const UPDATED = "09/12/2026";
@@ -10,12 +12,14 @@ function LegalShell({ title, children }: { title: string; children: ReactNode })
   return (
     <main className="mx-auto max-w-3xl space-y-5 px-4 py-10 text-sm leading-relaxed">
       <header className="space-y-1">
+        <a href="/login" aria-label="Rev" className="mb-8 inline-block"><RevLogo className="h-7" /></a>
         <h1 className="text-2xl font-semibold">{title}</h1>
         <p className="text-muted-foreground">Rev · Solo Ventures — atualizado em {UPDATED}</p>
       </header>
       {children}
       <footer className="border-t pt-4 text-muted-foreground">
-        Dúvidas: <a className="underline" href={`mailto:${CONTACT}`}>{CONTACT}</a>
+        <p>Dúvidas: <a className="underline" href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
+        <PoweredBySolo className="mt-4" />
       </footer>
     </main>
   );

@@ -34,19 +34,19 @@ export function AuthShell({ copilotState = "idle", title, description, children,
       <div className="relative min-h-screen overflow-hidden bg-background text-foreground lg:grid lg:grid-cols-[1.15fr_1fr]">
         {/* Painel da marca */}
         <aside className="relative hidden flex-col justify-between overflow-hidden bg-[hsl(var(--rev-graphite))] p-12 lg:flex">
-          <RevLogo className="h-9" />
+          <RevLogo className="h-9 self-start" />
 
-          <div className="relative z-10 max-w-lg">
+          <div className="relative z-10 max-w-[25rem] xl:max-w-[30rem]">
             <h1 className="font-display text-5xl leading-[1.04] xl:text-6xl">{BRAND.tagline}</h1>
             <p className="mt-5 text-lg text-muted-foreground">{BRAND.slogan}</p>
           </div>
 
-          <PoweredBySolo tone="dark" className="text-sm [&_img]:h-3.5" />
+          <PoweredBySolo tone="dark" className="self-start text-sm [&_img]:h-3.5" />
 
           {/* O Copilot: acelera de verdade só enquanto o login acontece */}
-          <div className="pointer-events-none absolute -right-24 top-1/2 flex -translate-y-1/2 items-center gap-6" aria-hidden>
+          <div className="pointer-events-none absolute -right-28 top-1/2 flex -translate-y-1/2 items-center gap-6 xl:-right-20" aria-hidden>
             <RevFins size="lg" className={working ? "opacity-100" : "opacity-0 transition-opacity"} />
-            <RevPresence state={copilotState} size={360} theme="dark" />
+            <RevPresence state={copilotState} size={320} theme="dark" />
           </div>
         </aside>
 
