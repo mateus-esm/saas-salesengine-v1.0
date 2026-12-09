@@ -35,7 +35,7 @@ interface ChatInputProps {
    * O compositor fica travado com a explicação e as saídas reais — enviar
    * seria recusado pela Meta, e a tela não deve prometer o contrário.
    */
-  /** Canal Meta: a Solo API é WhatsApp-only, então o selo de envio não vale. */
+  /** Canal Meta: a Rev API é WhatsApp-only, então o selo de envio não vale. */
   isMetaChannel?: boolean;
   metaWindowClosed?: { channel: string; hasPhone: boolean };
 }
@@ -201,10 +201,7 @@ export function ChatInput({ onSend, disabled, placeholder = "Digite sua mensagem
       )}
 
       <div
-        className="flex items-end gap-2 bg-white dark:bg-zinc-900/60 rounded-md p-2 shadow-sm border"
-        style={{
-          borderImage: "linear-gradient(90deg, hsla(14,100%,56%,0.25), hsla(48,91%,53%,0.14), hsla(14,100%,56%,0.25)) 1",
-        }}
+        className="flex items-end gap-2 bg-card rounded-md p-2 shadow-sm border border-border focus-within:border-primary/50 transition-colors"
       >
         {/* Hidden File Input */}
         <input
@@ -336,12 +333,12 @@ export function ChatInput({ onSend, disabled, placeholder = "Digite sua mensagem
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <div className="text-solo-orange h-5 w-5 flex items-center justify-center">
+                      <div className="text-primary h-5 w-5 flex items-center justify-center">
                         <CheckCircle2 className="h-4 w-4" />
                       </div>
                     </TooltipTrigger>
                     <TooltipContent side="top" className="text-xs">
-                      Envio garantido via Solo API
+                      Envio garantido via Rev API
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
@@ -349,7 +346,7 @@ export function ChatInput({ onSend, disabled, placeholder = "Digite sua mensagem
               {(message.trim() || pendingFile) ? (
                 <Button
                   size="icon"
-                  className="h-9 w-9 bg-gradient-to-br from-solo-orange to-solo-yellow hover:from-solo-orange/90 hover:to-solo-yellow/90 text-white border-0 shadow-md"
+                  className="h-9 w-9 bg-primary hover:bg-primary/90 text-primary-foreground border-0 shadow-md"
                   onClick={handleSend}
                   disabled={disabled || isUploading}
                 >

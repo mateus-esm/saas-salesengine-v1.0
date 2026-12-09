@@ -32,8 +32,8 @@ export function AppHubCard({
     >
       {/* Icon */}
       <div className="mb-4">
-        <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-solo-orange/10 to-solo-yellow/10 flex items-center justify-center group-hover:from-solo-orange/20 group-hover:to-solo-yellow/20 transition-colors">
-          <Icon className="h-6 w-6 text-solo-orange" />
+        <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+          <Icon className="h-6 w-6 text-primary" />
         </div>
       </div>
 
@@ -59,7 +59,7 @@ export function AppHubCard({
       </p>
 
       {/* Hover indicator line */}
-      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-solo-orange to-solo-yellow opacity-0 group-hover:opacity-100 transition-opacity rounded-b-lg" />
+      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity rounded-b-lg" />
     </div>
   );
 

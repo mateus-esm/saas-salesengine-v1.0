@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { TenantConfig, CustomFieldDefinition, getTenantByHostname } from '@/config/tenants';
+import { BRAND } from '@/config/brand';
+import { resolvePrimary } from '@/lib/brandColor';
 
 interface TenantContextType {
   tenant: TenantConfig;
@@ -15,8 +17,9 @@ function resolveFromHostname(): TenantConfig {
 
 function applyTenantCSS(tenant: TenantConfig) {
   const root = document.documentElement;
-  root.style.setProperty('--tenant-primary', tenant.primaryColor);
-  document.title = `${tenant.name} - Portal`;
+  root.style.setProperty('--tenant-primary', resolvePrimary(tenant.primaryColor));
+  // Sprint 19 · Rev 2 — o produto é Rev; o nicho é o ambiente dentro dele.
+  document.title = tenant.id === 'default' ? `${BRAND.product} — ${BRAND.tagline}` : `${tenant.name} · ${BRAND.product}`;
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute('content', tenant.description);
 }
@@ -53,9 +56,9 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
             name: matched.nome,
             nicho: matched.id,
             domain: matched.domain,
-            logo: '/solo-ventures-icon-512.png',
-            logoLight: '/solo-ventures-icon-512.png',
-            primaryColor: matched.primary_color || '28 100% 50%',
+            logo: '/rev-icon-512.png',
+            logoLight: '/rev-icon-512.png',
+            primaryColor: resolvePrimary(matched.primary_color),
             description: matched.description || '',
             customFields: (matched.custom_fields as CustomFieldDefinition[]) || [],
           };

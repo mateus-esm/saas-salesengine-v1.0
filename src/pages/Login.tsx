@@ -3,13 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
-import { TenantLogo } from "@/components/TenantLogo";
-import { useTenant } from "@/contexts/TenantContext";
 import { useTenantTheme } from "@/hooks/useTenantTheme";
-import { Zap } from "lucide-react";
+import { AuthShell } from "@/components/brand/AuthShell";
+import { RevFins } from "@/components/brand/RevFins";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -17,7 +15,6 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const { signIn, user } = useAuth();
-  const { tenant } = useTenant();
   useTenantTheme();
 
   useEffect(() => {
@@ -54,70 +51,53 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      {/* Subtle gradient overlay */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(28_100%_50%/0.08),transparent_60%)]" />
-      
-      <Card className="w-full max-w-md relative bg-card/95 backdrop-blur border-border/50 shadow-2xl">
-        <CardHeader className="space-y-6 text-center pb-4">
-          {/* Logo */}
-          <div className="flex justify-center">
-            <TenantLogo className="h-10" />
-          </div>
-          
-          {/* Tenant Portal Title */}
-          <div className="space-y-2">
-            <CardTitle className="text-2xl font-bold text-foreground">
-              {tenant.name} Portal
-            </CardTitle>
-            <CardDescription className="text-muted-foreground">
-              {tenant.description}
-            </CardDescription>
-            <div className="flex items-center justify-center gap-1.5 text-primary text-sm font-medium">
-              <span>Powered by Solo Ventures</span>
-              <Zap className="h-4 w-4 fill-primary" />
-            </div>
-          </div>
-        </CardHeader>
-        
-        <CardContent className="pt-0">
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email" className="text-foreground font-medium">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="seu@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="bg-secondary/50 border-border focus:border-primary focus:ring-primary"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="password" className="text-foreground font-medium">Senha</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="bg-secondary/50 border-border focus:border-primary focus:ring-primary"
-              />
-            </div>
-            <Button 
-              type="submit" 
-              className="w-full gradient-solo hover:opacity-90 text-white font-semibold h-11 shadow-lg"
-              disabled={isLoading}
-            >
-              {isLoading ? "Entrando..." : "Acessar Portal"}
-            </Button>
-          </form>
-          <p className="text-xs text-center text-muted-foreground mt-6">
-            Ao acessar, você concorda com nossos termos de uso
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <AuthShell
+      copilotState={isLoading ? "working" : "idle"}
+      title="Entrar"
+      description="Ligue o motor: seu time, o Rev Copilot e as automações estão esperando."
+      footer={
+        <>
+          Primeiro acesso?{" "}
+          <button type="button" className="text-primary hover:underline" onClick={() => navigate("/definir-senha")}>
+            Defina sua senha
+          </button>
+          <span className="mx-2 text-border">·</span>
+          <a className="hover:text-foreground" href="/termos">Termos</a>
+          <span className="mx-2 text-border">·</span>
+          <a className="hover:text-foreground" href="/privacidade">Privacidade</a>
+        </>
+      }
+    >
+      <form onSubmit={handleLogin} className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="email" className="font-medium">E-mail</Label>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            placeholder="seu@email.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="h-11 bg-card"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="password" className="font-medium">Senha</Label>
+          <Input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            placeholder="••••••••"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="h-11 bg-card"
+          />
+        </div>
+        <Button type="submit" className="h-11 w-full font-semibold" disabled={isLoading}>
+          {isLoading ? <RevFins label="Entrando" className="text-primary-foreground" /> : "Entrar"}
+        </Button>
+      </form>
+    </AuthShell>
   );
 };
 

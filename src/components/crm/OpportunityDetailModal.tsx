@@ -626,7 +626,7 @@ export const OpportunityDetailModal = ({
               size="sm"
               onClick={() => handleSave()}
               disabled={updateOpportunity.isPending}
-              className="h-8 bg-gradient-to-r from-solo-orange to-solo-yellow hover:from-solo-orange/90 hover:to-solo-yellow/90 text-white border-0 shadow-sm"
+              className="h-8 bg-primary hover:bg-primary/90 text-primary-foreground border-0 shadow-sm"
             >
               Salvar
             </Button>
@@ -852,7 +852,7 @@ function TasksTabPane({ leadId, opportunityId }: { leadId: string; opportunityId
             size="sm"
             onClick={handleAddTask}
             disabled={!newTitle.trim() || isCreating}
-            className="h-9 w-9 p-0 shrink-0 bg-gradient-to-r from-solo-orange to-solo-yellow hover:from-solo-orange/90 hover:to-solo-yellow/90 text-white border-0 shadow-sm"
+            className="h-9 w-9 p-0 shrink-0 bg-primary hover:bg-primary/90 text-primary-foreground border-0 shadow-sm"
           >
             {isCreating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
           </Button>

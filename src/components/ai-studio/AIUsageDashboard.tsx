@@ -119,7 +119,7 @@ type CycleFigures = {
 
 const POOL_META = {
   whatsapp: { label: 'Atendimento', hint: 'Gastos quando o agente responde seus clientes' },
-  copilot: { label: 'Copiloto', hint: 'Gastos pelas ações automáticas no CRM' },
+  copilot: { label: 'Copilot', hint: 'Gastos pelas ações automáticas no CRM' },
 } as const;
 
 /**

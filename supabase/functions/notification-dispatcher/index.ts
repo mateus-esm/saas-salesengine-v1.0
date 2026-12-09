@@ -18,7 +18,7 @@ import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-
 import { safeEqual } from "../_shared/asaas.ts";
 import { sendViaSolo } from "../_shared/solo-sender.ts";
 import { renderEmail } from "../_shared/email-templates.ts";
-import { BRAND, platformName } from "../_shared/brand.ts";
+import { BRAND, emailColor, platformName } from "../_shared/brand.ts";
 // Sprint 8.5: the ONE normalizer. A local digit-strip lived here and silently
 // dropped the country code off every human-typed number.
 import { normalizePhone } from "../_shared/phone.ts";
@@ -336,7 +336,7 @@ async function recipientEmails(db: SupabaseClient, d: Delivery): Promise<string[
  *
  * The bug this fixes: these phones are typed by a human ("85996487923"), unlike
  * lead phones which arrive from the webhook already normalized. Stripping
- * non-digits left them without the country code, the Solo API accepted them and
+ * non-digits left them without the country code, the Rev API accepted them and
  * returned a message key, we recorded `sent` — and nothing ever arrived,
  * because the JID does not exist.
  *
@@ -404,7 +404,7 @@ async function brandFor(
   const name = platformName(settings);
   const fallback: Brand = {
     name,
-    // The Solo orange, not a generic blue: this is the platform speaking.
+    // The Rev orange, not a generic blue: this is the platform speaking.
     color: BRAND.color,
     from: `${name} <${senderAddress()}>`,
     appUrl: settings?.get("APP_BASE_URL") || Deno.env.get("APP_BASE_URL") || "",
@@ -435,7 +435,7 @@ async function brandFor(
   // exactly one DNS setup to maintain.
   return {
     name: niche.nome ?? fallback.name,
-    color: niche.primary_color ?? fallback.color,
+    color: emailColor(niche.primary_color),
     from: `${(niche.nome ?? fallback.name).replace(/[<>"]/g, "")} <${senderAddress()}>`,
     appUrl: niche.domain ? `https://${niche.domain}` : fallback.appUrl,
   };

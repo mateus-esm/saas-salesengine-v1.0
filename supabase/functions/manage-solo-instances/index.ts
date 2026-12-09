@@ -192,7 +192,7 @@ serve(async (req) => {
             .update({ status: "error" })
             .eq("id", instance.id);
           return new Response(
-            JSON.stringify({ error: `Solo API error: ${createRes.status}` }),
+            JSON.stringify({ error: `Rev API error: ${createRes.status}` }),
             {
               status: 502,
               headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -230,7 +230,7 @@ serve(async (req) => {
             .update({ status: "error" })
             .eq("id", instance.id);
           return new Response(
-            JSON.stringify({ error: `Solo API error: ${connectRes.status}` }),
+            JSON.stringify({ error: `Rev API error: ${connectRes.status}` }),
             {
               status: 502,
               headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -301,7 +301,7 @@ serve(async (req) => {
             .update({ status: "error" })
             .eq("id", instance.id);
           return new Response(
-            JSON.stringify({ error: `Solo API error: ${statusRes.status}` }),
+            JSON.stringify({ error: `Rev API error: ${statusRes.status}` }),
             {
               status: 502,
               headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -383,7 +383,7 @@ serve(async (req) => {
             .update({ status: "error" })
             .eq("id", instance.id);
           return new Response(
-            JSON.stringify({ error: `Solo API error: ${logoutRes.status}` }),
+            JSON.stringify({ error: `Rev API error: ${logoutRes.status}` }),
             {
               status: 502,
               headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -434,7 +434,7 @@ serve(async (req) => {
               .update({ status: "error" })
               .eq("id", instance.id);
             return new Response(
-              JSON.stringify({ error: `Solo API error: ${deleteRes.status}` }),
+              JSON.stringify({ error: `Rev API error: ${deleteRes.status}` }),
               {
                 status: 502,
                 headers: { ...corsHeaders, "Content-Type": "application/json" },

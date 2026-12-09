@@ -1,11 +1,13 @@
-// Service Worker for AdvAI Portal PWA
-const CACHE_NAME = 'advai-portal-v7';
+// Service Worker do Rev (PWA). Sprint 19 — rebrand Rev 2: o nome do cache mudou
+// para que instalações antigas descartem os ícones e o HTML da marca anterior.
+const CACHE_NAME = 'rev-v8';
 const urlsToCache = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/solo-ventures-icon-192.png',
-  '/solo-ventures-icon-512.png',
+  '/favicon.svg',
+  '/rev-icon-192.png',
+  '/rev-icon-512.png',
 ];
 
 // Install event - cache resources

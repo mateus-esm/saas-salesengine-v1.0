@@ -20,17 +20,17 @@ export interface TenantConfig {
   customFields?: CustomFieldDefinition[];
 }
 
-// All tenants share the Solo Ventures design system (orange gradient)
-// Only name, nicho, domain and custom fields differ
+// Sprint 19 · Rev 2 — todos os nichos são ambientes do Rev: mesma marca,
+// mesmo Laranja Rev. Só nome, nicho, domínio e campos próprios mudam.
 export const tenants: Record<TenantId, TenantConfig> = {
   advai: {
     id: 'advai',
     name: 'AdvAI',
     nicho: 'juridico',
     domain: 'advai.soloventures.com.br',
-    logo: '/solo-ventures-icon-512.png',
-    logoLight: '/solo-ventures-icon-512.png',
-    primaryColor: '28 100% 50%', // Solo Ventures Orange
+    logo: '/rev-icon-512.png',
+    logoLight: '/rev-icon-512.png',
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Assistente Jurídico Inteligente',
     customFields: [
       { key: 'numero_processo', label: 'Número do Processo', type: 'text', placeholder: '0000000-00.0000.0.00.0000' },
@@ -42,9 +42,9 @@ export const tenants: Record<TenantId, TenantConfig> = {
     name: 'Solon',
     nicho: 'energia_solar',
     domain: 'solon.soloventures.com.br',
-    logo: '/solo-ventures-icon-512.png',
-    logoLight: '/solo-ventures-icon-512.png',
-    primaryColor: '28 100% 50%', // Solo Ventures Orange
+    logo: '/rev-icon-512.png',
+    logoLight: '/rev-icon-512.png',
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Máquina de Vendas para Energia Solar',
     customFields: [
       { key: 'consumo_medio', label: 'Consumo Médio (kWh)', type: 'number', placeholder: 'Ex: 500' },
@@ -57,9 +57,9 @@ export const tenants: Record<TenantId, TenantConfig> = {
     name: 'Cinemas Benfica',
     nicho: 'cinema',
     domain: 'cb.soloventures.com.br',
-    logo: '/solo-ventures-icon-512.png',
-    logoLight: '/solo-ventures-icon-512.png',
-    primaryColor: '28 100% 50%', // Solo Ventures Orange
+    logo: '/rev-icon-512.png',
+    logoLight: '/rev-icon-512.png',
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Agente de Suporte do Cinemas Benfica',
     customFields: [
       { key: 'filme_interesse', label: 'Filme de Interesse', type: 'text', placeholder: 'Nome do filme' },
@@ -71,9 +71,9 @@ export const tenants: Record<TenantId, TenantConfig> = {
     name: 'NutriA',
     nicho: 'nutricao',
     domain: 'nutria.soloventures.com.br',
-    logo: '/solo-ventures-icon-512.png',
-    logoLight: '/solo-ventures-icon-512.png',
-    primaryColor: '28 100% 50%', // Solo Ventures Orange
+    logo: '/rev-icon-512.png',
+    logoLight: '/rev-icon-512.png',
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Máquina de Vendas para Nutricionistas',
     customFields: [
       { key: 'objetivo', label: 'Objetivo', type: 'select', options: ['Emagrecimento', 'Ganho de Massa', 'Reeducação Alimentar', 'Saúde Geral', 'Outro'] },
@@ -85,9 +85,9 @@ export const tenants: Record<TenantId, TenantConfig> = {
     name: 'Imob',
     nicho: 'imobiliario',
     domain: 'imob.soloventures.com.br',
-    logo: '/solo-ventures-icon-512.png',
-    logoLight: '/solo-ventures-icon-512.png',
-    primaryColor: '28 100% 50%', // Solo Ventures Orange
+    logo: '/rev-icon-512.png',
+    logoLight: '/rev-icon-512.png',
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Máquina de Vendas para Imobiliárias',
     customFields: [
       { key: 'tipo_imovel', label: 'Tipo de Imóvel', type: 'select', options: ['Apartamento', 'Casa', 'Terreno', 'Comercial', 'Rural'] },
@@ -100,9 +100,9 @@ export const tenants: Record<TenantId, TenantConfig> = {
     name: 'Be My Guest',
     nicho: 'bmg',
     domain: 'bmg.soloventures.com.br',
-    logo: '/solo-ventures-icon-512.png',
-    logoLight: '/solo-ventures-icon-512.png',
-    primaryColor: '28 100% 50%', // Solo Ventures Orange
+    logo: '/rev-icon-512.png',
+    logoLight: '/rev-icon-512.png',
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Máquina de Vendas Automatizada',
     customFields: [],
   },
@@ -111,21 +111,21 @@ export const tenants: Record<TenantId, TenantConfig> = {
     name: 'Lead Land',
     nicho: 'leadland',
     domain: 'leadland.soloventures.com.br',
-    logo: '/solo-ventures-icon-512.png',
-    logoLight: '/solo-ventures-icon-512.png',
-    primaryColor: '28 100% 50%', // Solo Ventures Orange
+    logo: '/rev-icon-512.png',
+    logoLight: '/rev-icon-512.png',
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
     description: 'Máquina de Vendas Automatizada',
     customFields: [],
   },
   default: {
     id: 'default',
-    name: 'Solo SaaS',
+    name: 'Rev',
     nicho: 'geral',
-    domain: 'soloventures.com.br',
-    logo: '/solo-ventures-icon-512.png',
-    logoLight: '/solo-ventures-icon-512.png',
-    primaryColor: '28 100% 50%', // Solo Ventures Orange
-    description: 'Máquina de Vendas Automatizada',
+    domain: 'rev.soloventures.com.br',
+    logo: '/rev-icon-512.png',
+    logoLight: '/rev-icon-512.png',
+    primaryColor: '11.2 100% 55.9%', // Laranja Rev
+    description: 'Seu motor de receita',
     customFields: [],
   },
 };
@@ -145,7 +145,7 @@ export function getTenantByHostname(hostname: string): TenantConfig {
   const found = Object.values(tenants).find(t => t.domain === cleanHostname);
   if (found) return found;
   
-  // Default to Solo SaaS
+  // Default: o Rev institucional
   return tenants.default;
 }
 

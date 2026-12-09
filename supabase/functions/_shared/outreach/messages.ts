@@ -2,7 +2,7 @@
 // Sprint 19 — processa a fila outreach_messages (regras, disparo em massa,
 // e-mail avulso). Chamado pelo outreach-worker a cada tick, depois da cadência.
 //
-//   WhatsApp -> Solo API (Whatsmiau) da equipe; com botão "Iniciar atendimento"
+//   WhatsApp -> Rev API (Whatsmiau) da equipe; com botão "Iniciar atendimento"
 //               quando pedido (cai para texto se o aparelho/API recusar).
 //   E-mail   -> Resend da equipe (texto próprio vira HTML, ou template publicado).
 //
@@ -76,9 +76,9 @@ async function teamInfo(db: Db, cache: Map<string, TeamCache>, equipeId: string)
     suspended: suspended === true,
     instance: chosen && chosen.status === "connected" ? { id: chosen.id, name: chosen.instance_name } : null,
     instanceError: !chosen
-      ? (list.length ? "Escolha a linha Solo em Outreach › Canal" : "Nenhuma linha Solo (WhatsApp) conectada")
+      ? (list.length ? "Escolha a linha Rev API em Outreach › Canal" : "Nenhuma linha Rev API (WhatsApp) conectada")
       : chosen.status !== "connected"
-      ? "A linha Solo escolhida está desconectada"
+      ? "A linha Rev API escolhida está desconectada"
       : null,
     window: {
       start: String(settings?.send_window_start ?? "08:00").slice(0, 5),

@@ -124,7 +124,7 @@ export function BroadcastPanel() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><Megaphone className="h-5 w-5" />Disparo em massa</CardTitle>
-          <CardDescription>Escolha os contatos, escreva a mensagem e envie por WhatsApp (Solo API) ou e-mail (Resend). Os envios saem espaçados para proteger o número.</CardDescription>
+          <CardDescription>Escolha os contatos, escreva a mensagem e envie por WhatsApp (Rev API) ou e-mail (Resend). Os envios saem espaçados para proteger o número.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-3">
@@ -179,7 +179,7 @@ export function BroadcastPanel() {
                 <Select value={channel} onValueChange={(v: "whatsapp" | "email") => { setChannel(v); setIntervalSec(v === "whatsapp" ? 20 : 1); }}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="whatsapp">WhatsApp (Solo API)</SelectItem>
+                    <SelectItem value="whatsapp">WhatsApp (Rev API)</SelectItem>
                     <SelectItem value="email">E-mail (Resend)</SelectItem>
                   </SelectContent>
                 </Select>

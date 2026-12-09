@@ -124,7 +124,7 @@ export default function CreditsPage() {
                       <p className="text-sm">
                         {ENTRY_LABEL[e.entry_type] ?? e.entry_type}
                         <span className="text-muted-foreground">
-                          {" · "}{(e as { pool?: string }).pool === "copilot" ? "Copiloto" : "Atendimento"}
+                          {" · "}{(e as { pool?: string }).pool === "copilot" ? "Copilot" : "Atendimento"}
                         </span>
                       </p>
                       <p className="text-xs text-muted-foreground">{formatDate(e.created_at)}</p>
@@ -150,7 +150,7 @@ export default function CreditsPage() {
       <p className="text-xs text-muted-foreground flex items-center gap-1.5">
         <Zap className="w-3 h-3" />
         As carteiras são independentes: ficar sem créditos de Atendimento pausa o agente,
-        mas não afeta o Copiloto — e vice-versa. O chat com sua equipe nunca consome créditos.
+        mas não afeta o Copilot — e vice-versa. O chat com sua equipe nunca consome créditos.
       </p>
 
       <PixPaymentDialog

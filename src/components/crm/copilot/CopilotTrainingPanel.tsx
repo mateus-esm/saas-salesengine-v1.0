@@ -11,19 +11,19 @@ const cards = [
     icon: BookOpen,
     title: "Descrição das Etapas",
     description:
-      "Cada etapa do pipeline possui uma descrição que ensina ao Copiloto quando um lead deve ser movido para ela. Edite as descrições nas configurações do pipeline para treinar o agente a sugerir movimentações mais precisas.",
+      "Cada etapa do pipeline possui uma descrição que ensina ao Copilot quando um lead deve ser movido para ela. Edite as descrições nas configurações do pipeline para treinar o agente a sugerir movimentações mais precisas.",
   },
   {
     icon: Database,
     title: "Campos do Contato",
     description:
-      "O dicionário de campos do contato define quais informações o Copiloto pode extrair e atualizar automaticamente. Quanto mais completo e descritivo, melhor o agente entende o que cada campo significa.",
+      "O dicionário de campos do contato define quais informações o Copilot pode extrair e atualizar automaticamente. Quanto mais completo e descritivo, melhor o agente entende o que cada campo significa.",
   },
   {
     icon: GitBranch,
     title: "Regras do Pipeline",
     description:
-      "As regras configuradas no pipeline (como SLA, gatilhos e condições) orientam o comportamento do Copiloto. Revise periodicamente as regras para manter o agente alinhado com seus processos de vendas.",
+      "As regras configuradas no pipeline (como SLA, gatilhos e condições) orientam o comportamento do Copilot. Revise periodicamente as regras para manter o agente alinhado com seus processos de vendas.",
   },
 ];
 
@@ -32,10 +32,10 @@ const CopilotTrainingPanel = () => {
     <div className="space-y-4">
       <div className="space-y-1">
         <h2 className="text-lg font-semibold text-foreground">
-          Treinamento do Copiloto
+          Treinamento do Copilot
         </h2>
         <p className="text-sm text-muted-foreground">
-          O Copiloto aprende com a configuração do seu CRM. Aqui estão as
+          O Copilot aprende com a configuração do seu CRM. Aqui estão as
           principais fontes de conhecimento que ele utiliza:
         </p>
       </div>

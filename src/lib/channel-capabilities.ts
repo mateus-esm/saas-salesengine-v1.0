@@ -96,7 +96,7 @@ export const CHANNEL_CAPABILITIES: Record<string, ChannelCapability> = {
     connectionSteps: [
       "O canal foi criado e já está vinculado ao seu agente.",
       "Conecte sua conta da Meta (token, ID do número e ID da conta comercial) no console do provedor.",
-      "Alternativa sem credenciais da Meta: use a conexão direta por QR code na seção Solo API, abaixo.",
+      "Alternativa sem credenciais da Meta: use a conexão direta por QR code na seção Rev API, abaixo.",
     ],
   },
   // 16 keys — adds comment automation, no group/call fields.

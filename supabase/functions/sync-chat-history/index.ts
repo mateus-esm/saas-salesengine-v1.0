@@ -124,7 +124,7 @@ serve(async (req) => {
         // o GPT Maker responde apenas com {success:true} (sem messageId), a linha
         // fica com gpt_message_id NULL. Sem essa checagem, o upsert abaixo (que
         // resolve conflito só por gpt_message_id) insere uma SEGUNDA linha —
-        // exibida como "Solo AI" porque não tem sender_id. Procuramos a linha
+        // exibida como "Rev Copilot" porque não tem sender_id. Procuramos a linha
         // outbound correspondente e apenas preenchemos o gpt_message_id ausente.
         if (senderType === 'agent') {
           const msgTimeMs = new Date(messageDate).getTime()

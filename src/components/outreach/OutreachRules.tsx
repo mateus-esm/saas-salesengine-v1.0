@@ -114,7 +114,7 @@ export function OutreachRules() {
             <CardTitle className="flex items-center gap-2"><Zap className="h-5 w-5" />Mensagens automáticas</CardTitle>
             <CardDescription>
               Quando algo acontece no CRM (lead novo, indicação, proposta, reunião, fechamento), o Rev envia a mensagem para o lead,
-              para quem indicou, para o responsável ou para a equipe — por WhatsApp (Solo API) ou e-mail (Resend).
+              para quem indicou, para o responsável ou para a equipe — por WhatsApp (Rev API) ou e-mail (Resend).
             </CardDescription>
           </div>
           <Button onClick={() => open()}><Plus className="mr-2 h-4 w-4" />Nova mensagem</Button>
@@ -196,7 +196,7 @@ export function OutreachRules() {
                   <Select value={draft.channel} onValueChange={(channel: "whatsapp" | "email") => setDraft({ ...draft, channel })}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="whatsapp">WhatsApp (Solo API)</SelectItem>
+                      <SelectItem value="whatsapp">WhatsApp (Rev API)</SelectItem>
                       <SelectItem value="email" disabled={!data.resend_connected}>E-mail (Resend){!data.resend_connected ? " — conecte em Integrações" : ""}</SelectItem>
                     </SelectContent>
                   </Select>

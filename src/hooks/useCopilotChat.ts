@@ -1,4 +1,4 @@
-// Sprint 11 · Onda 6 · T64 — "Entenda como está sua máquina de receita".
+// Sprint 11 · Onda 6 · T64 — "Entenda como está seu motor de receita".
 //
 // POST /api/v1/chat on the Copilot service with the user's session token; the
 // answer streams back as SSE (lib/copilotChat.parseSse): the queries being made

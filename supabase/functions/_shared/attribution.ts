@@ -113,7 +113,7 @@ export async function entryOfKind(db: Db, equipeId: string, kind: "agent" | "imp
   return (data as string | null) ?? null;
 }
 
-/** The entry of a WhatsApp number (Solo API instance); the database creates it the first time. */
+/** The entry of a WhatsApp number (Rev API instance); the database creates it the first time. */
 export async function entryForInstance(db: Db, instanceId: string): Promise<string | null> {
   const { data, error } = await db.rpc("_crm_entry_for_instance", { p_instance_id: instanceId });
   if (error) {

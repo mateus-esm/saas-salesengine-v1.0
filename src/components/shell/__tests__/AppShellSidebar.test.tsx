@@ -62,11 +62,12 @@ describe("AppShellSidebar", () => {
     expect(screen.getByText("CRM")).toBeTruthy();
   });
 
-  it("o rodapé usa o ano corrente", () => {
+  it("o rodapé assina 'powered by Solo Ventures' e o topo é o logo do Rev", () => {
+    // Sprint 19 · Rev 2 — assinatura institucional da IDV no lugar do copyright.
     renderAt("/home");
-    expect(
-      screen.getByText(`© ${new Date().getFullYear()} Solo Ventures. Todos os direitos reservados.`),
-    ).toBeTruthy();
+    expect(screen.getByText("powered by")).toBeTruthy();
+    expect(screen.getByAltText("Solo Ventures")).toBeTruthy();
+    expect(screen.getAllByRole("img", { name: "Rev" }).length).toBeGreaterThan(0);
   });
 
   it("não renderiza Webhooks quando a permissão está desligada", () => {

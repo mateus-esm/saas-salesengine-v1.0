@@ -1,7 +1,7 @@
 // ============================================================================
-// Sprint 7 T2 — Solo API (whatsmiau) inbound webhook.
+// Sprint 7 T2 — Rev API (whatsmiau) inbound webhook.
 //
-// Receives Evolution-format events from whatsmiau Solo API and processes
+// Receives Evolution-format events from whatsmiau Rev API and processes
 // them identically to the gpt-maker-webhook pipeline.
 //
 // Event types handled:

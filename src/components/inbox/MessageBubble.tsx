@@ -1,8 +1,9 @@
 import { Message } from "@/types/chat";
+import { RevSymbol } from "@/components/brand/RevSymbol";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Bot, User, Image as ImageIcon, FileText, Download, CheckCheck, MoreVertical, Trash2, Pencil } from "lucide-react";
+import { User, Image as ImageIcon, FileText, Download, CheckCheck, MoreVertical, Trash2, Pencil } from "lucide-react";
 import { formatWhatsAppText } from "@/lib/whatsappFormatter";
 import { useState } from "react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
@@ -203,27 +204,23 @@ export function MessageBubble({ message }: MessageBubbleProps) {
         <div
           className={cn(
             "px-3.5 py-2.5 shadow-sm",
-            isCustomer && "bg-white dark:bg-zinc-900/60 border border-slate-200/80 dark:border-[hsl(28_100%_50%/0.08)] text-slate-800 dark:text-slate-100 rounded-md rounded-tl-sm",
-            isAI && "bg-[hsl(28_100%_50%/0.06)] dark:bg-[hsl(28_100%_50%/0.10)] text-slate-800 dark:text-slate-100 rounded-md rounded-tr-sm",
-            isAgent && "bg-[hsl(28_80%_50%/0.06)] dark:bg-[hsl(28_80%_50%/0.08)] text-slate-800 dark:text-slate-100 rounded-md rounded-tr-sm"
+            isCustomer && "bg-card border border-border text-foreground rounded-md rounded-tl-sm",
+            // Rev 2 · quem conduz: Copilot em laranja, o time em branco/neutro.
+            isAI && "bg-primary/[0.07] dark:bg-primary/[0.11] ring-1 ring-primary/20 text-foreground rounded-md rounded-tr-sm",
+            isAgent && "bg-foreground/[0.05] dark:bg-white/[0.07] ring-1 ring-foreground/10 text-foreground rounded-md rounded-tr-sm"
           )}
-          style={
-            isOutbound
-              ? { border: '1px solid transparent', borderImage: 'linear-gradient(135deg, hsla(14,100%,56%,0.28), hsla(48,91%,53%,0.16), hsla(14,100%,56%,0.28)) 1' }
-              : undefined
-          }
         >
           {/* Agent name — shows actual sender */}
           {isAgent && (
-            <p className="text-xs font-medium mb-1 text-orange-600/80 dark:text-orange-400/80">
-              {message.senderName || 'Solo AI'}
+            <p className="text-xs font-medium mb-1 text-foreground/70">
+              {message.senderName || 'Rev Copilot'}
             </p>
           )}
 
           {/* AI label */}
           {isAI && (
-            <p className="text-[10px] font-mono mb-1 uppercase tracking-wider text-orange-500/60 dark:text-orange-400/50">
-              {message.senderName || 'Solo AI'}
+            <p className="text-[10px] font-medium mb-1 uppercase tracking-wider text-[hsl(11_85%_40%)] dark:text-rev-copilot">
+              {message.senderName || 'Rev Copilot'}
             </p>
           )}
 
@@ -257,12 +254,12 @@ export function MessageBubble({ message }: MessageBubbleProps) {
         <div
           className={cn(
             "flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center",
-            isAI && "bg-slate-100 dark:bg-zinc-900 ring-1 ring-orange-500/30",
-            isAgent && "bg-slate-200 dark:bg-slate-800 ring-1 ring-white/10"
+            isAI && "bg-[hsl(var(--rev-graphite))]",
+            isAgent && "bg-secondary ring-1 ring-foreground/10"
           )}
         >
           {isAI ? (
-            <Bot className="h-3.5 w-3.5 text-orange-500 dark:text-orange-400/90" />
+            <RevSymbol size={16} lead="copilot" title="Rev Copilot" />
           ) : (
             <User className="h-3.5 w-3.5 text-slate-600 dark:text-slate-300" />
           )}

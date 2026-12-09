@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUp, Loader2, RotateCcw, Search, Sparkles } from "lucide-react";
+import { ArrowUp, RotateCcw, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useCopilotChat, type ChatTurn } from "@/hooks/useCopilotChat";
 import { CHAT_SUGGESTIONS, groupBlocks, renderBlocks, type Span } from "@/lib/copilotChat";
 import { cn } from "@/lib/utils";
+import { RevPresence } from "@/components/brand/RevPresence";
+import { copilotStateFor } from "@/components/brand/copilotState";
+import { RevFins } from "@/components/brand/RevFins";
 
 function Spans({ spans }: { spans: Span[] }) {
   return (
@@ -47,8 +50,8 @@ function Answer({ turn }: { turn: ChatTurn }) {
         </div>
       )}
       {turn.pending && !turn.content && (
-        <p className="flex items-center gap-2 text-muted-foreground">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+        <p className="flex items-center gap-2.5 text-muted-foreground">
+          <RevFins />
           {turn.tools?.length ? "Consultando…" : "Pensando…"}
         </p>
       )}
@@ -72,7 +75,7 @@ function Answer({ turn }: { turn: ChatTurn }) {
 }
 
 /**
- * Sprint 11 · Onda 6 · T64 — "Entenda como está sua máquina de receita".
+ * Sprint 11 · Onda 6 · T64 — "Entenda como está seu motor de receita".
  * Sprint 11 · T68 — the app's opening: before the first question, the greeting,
  * one big field and the suggestions, centered; then the conversation grows in
  * place above the field (the modules stay below it on the home).
@@ -82,8 +85,20 @@ function Answer({ turn }: { turn: ChatTurn }) {
  * the answer streams in, with the queries it made as chips and links to the
  * screens the numbers came from.
  */
-export function CopilotChat({ greeting, footer }: { greeting?: string; footer?: ReactNode }) {
+export function CopilotChat({
+  greeting,
+  footer,
+  waitingHuman = false,
+}: {
+  greeting?: string;
+  footer?: ReactNode;
+  /** Há decisão esperando uma pessoa: o Copilot mostra "Sua vez". */
+  waitingHuman?: boolean;
+}) {
   const { turns, sending, send, reset } = useCopilotChat();
+  // Sprint 19 · Rev 2 — o Copilot vivo. Acelera só enquanto responde de fato;
+  // com decisão pendente, a câmara humana acende ("Sua vez").
+  const presence = copilotStateFor({ enabled: true, working: sending, waitingHuman });
   const [draft, setDraft] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
   const opening = turns.length === 0;
@@ -103,18 +118,22 @@ export function CopilotChat({ greeting, footer }: { greeting?: string; footer?: 
     <section className="w-full">
       {opening ? (
         <div className="mb-6 text-center">
+          <div className="mb-3 flex items-center justify-center gap-3">
+            <RevFins size="lg" className={cn("transition-opacity", sending ? "opacity-100" : "opacity-0")} />
+            <RevPresence state={presence} size={88} />
+          </div>
           {greeting && <p className="text-lg text-muted-foreground">{greeting}</p>}
-          <h2 className="mt-1 flex items-center justify-center gap-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-            <Sparkles className="h-6 w-6 shrink-0 text-primary" />
-            Entenda como está sua máquina de receita
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+            Entenda como está seu motor de receita
           </h2>
           <p className="mt-2 text-xs text-muted-foreground">Os números vêm do seu CRM, com o que você pode ver.</p>
         </div>
       ) : (
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 text-sm font-semibold">
-            <Sparkles className="h-4 w-4 text-primary" />
-            Entenda como está sua máquina de receita
+            <RevPresence state={presence} size={32} />
+            Rev Copilot
+            {sending && <RevFins className="ml-1" label="Rev Copilot trabalhando" />}
           </h2>
           <Button variant="ghost" size="sm" onClick={reset} className="shrink-0 text-xs">
             <RotateCcw className="mr-1 h-3.5 w-3.5" />
@@ -168,7 +187,7 @@ export function CopilotChat({ greeting, footer }: { greeting?: string; footer?: 
           className="absolute bottom-2.5 right-2.5 h-9 w-9 rounded-full"
           aria-label="Perguntar"
         >
-          {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUp className="h-4 w-4" />}
+          <ArrowUp className="h-4 w-4" />
         </Button>
       </form>
 

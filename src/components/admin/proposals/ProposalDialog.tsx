@@ -311,7 +311,7 @@ export function ProposalDialog({ proposal, open, onOpenChange }: Props) {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="__default__">
-                  {form.target_equipe_id ? "Usar o nicho do ambiente escolhido acima" : "Padrão institucional (Solo Rev)"}
+                  {form.target_equipe_id ? "Usar o nicho do ambiente escolhido acima" : "Padrão institucional (Rev)"}
                 </SelectItem>
                 {(niches ?? []).map((n) => (
                   <SelectItem key={n.id} value={n.id}>{n.nome} · {n.domain}</SelectItem>

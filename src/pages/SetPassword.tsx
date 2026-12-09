@@ -3,13 +3,13 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { TenantLogo } from "@/components/TenantLogo";
+import { AuthShell } from "@/components/brand/AuthShell";
+import { RevFins } from "@/components/brand/RevFins";
 import { useTenant } from "@/contexts/TenantContext";
 import { useTenantTheme } from "@/hooks/useTenantTheme";
-import { CheckCircle2, Loader2, MailCheck, Zap } from "lucide-react";
+import { CheckCircle2, MailCheck } from "lucide-react";
 
 /**
  * Sprint 8.2 — definir a senha e entrar.
@@ -34,7 +34,7 @@ import { CheckCircle2, Loader2, MailCheck, Zap } from "lucide-react";
  *
  * A resposta ao pedido de link é sempre a mesma, exista o e-mail ou não: dizer
  * "esse e-mail não está cadastrado" numa página pública transforma o
- * formulário num verificador de quem é cliente da Solo.
+ * formulário num verificador de quem é cliente do Rev.
  */
 export default function SetPassword() {
   const navigate = useNavigate();
@@ -112,124 +112,99 @@ export default function SetPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(28_100%_50%/0.08),transparent_60%)]" />
-
-      <Card className="w-full max-w-md relative bg-card/95 backdrop-blur border-border/50 shadow-2xl">
-        <CardHeader className="space-y-6 text-center pb-4">
-          <div className="flex justify-center">
-            <TenantLogo className="h-10" />
+    <AuthShell
+      copilotState={busy ? "working" : done ? "winning" : "idle"}
+      title={done ? "Tudo pronto!" : "Defina sua senha"}
+      description={
+        done
+          ? "Estamos abrindo o seu ambiente."
+          : hasSession
+            ? `Escolha a senha de acesso ao ${tenant.name}.`
+            : "Enviamos um link para o seu e-mail para confirmar que é você."
+      }
+      footer={
+        <>
+          Já tem senha?{" "}
+          <button type="button" className="text-primary hover:underline" onClick={() => navigate("/login")}>
+            Entrar
+          </button>
+        </>
+      }
+    >
+      {hasSession === null ? (
+        <div className="flex justify-center py-8">
+          <RevFins size="lg" label="Carregando" />
+        </div>
+      ) : done ? (
+        <div className="flex flex-col items-center gap-3 py-6 text-center">
+          <CheckCircle2 className="h-10 w-10 text-primary" />
+          <p className="text-sm text-muted-foreground">
+            Sua senha foi salva e você já está conectado.
+          </p>
+        </div>
+      ) : hasSession ? (
+        <form onSubmit={save} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="senha" className="font-medium">Nova senha</Label>
+            <Input
+              id="senha"
+              type="password"
+              autoComplete="new-password"
+              placeholder="pelo menos 8 caracteres"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="h-11 bg-card"
+            />
           </div>
           <div className="space-y-2">
-            <CardTitle className="text-2xl font-bold text-foreground">
-              {done ? "Tudo pronto!" : "Defina sua senha"}
-            </CardTitle>
-            <CardDescription className="text-muted-foreground">
-              {done
-                ? "Estamos abrindo o seu ambiente."
-                : hasSession
-                  ? `Escolha a senha de acesso ao ${tenant.name}.`
-                  : "Enviamos um link para o seu e-mail para confirmar que é você."}
-            </CardDescription>
-            <div className="flex items-center justify-center gap-1.5 text-primary text-sm font-medium">
-              <span>Powered by Solo Ventures</span>
-              <Zap className="h-4 w-4 fill-primary" />
-            </div>
+            <Label htmlFor="confirma" className="font-medium">Repita a senha</Label>
+            <Input
+              id="confirma"
+              type="password"
+              autoComplete="new-password"
+              placeholder="••••••••"
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              className="h-11 bg-card"
+            />
           </div>
-        </CardHeader>
-
-        <CardContent className="pt-0">
-          {hasSession === null ? (
-            <div className="flex justify-center py-8">
-              <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-            </div>
-          ) : done ? (
-            <div className="flex flex-col items-center gap-3 py-6 text-center">
-              <CheckCircle2 className="h-10 w-10 text-emerald-500" />
-              <p className="text-sm text-muted-foreground">
-                Sua senha foi salva e você já está conectado.
-              </p>
-            </div>
-          ) : hasSession ? (
-            <form onSubmit={save} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="senha" className="text-foreground font-medium">Nova senha</Label>
-                <Input
-                  id="senha"
-                  type="password"
-                  autoComplete="new-password"
-                  placeholder="pelo menos 8 caracteres"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="bg-secondary/50 border-border focus:border-primary focus:ring-primary"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="confirma" className="text-foreground font-medium">Repita a senha</Label>
-                <Input
-                  id="confirma"
-                  type="password"
-                  autoComplete="new-password"
-                  placeholder="••••••••"
-                  value={confirm}
-                  onChange={(e) => setConfirm(e.target.value)}
-                  className="bg-secondary/50 border-border focus:border-primary focus:ring-primary"
-                />
-              </div>
-              <Button
-                type="submit"
-                className="w-full gradient-solo hover:opacity-90 text-white font-semibold h-11 shadow-lg"
-                disabled={busy}
-              >
-                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Salvar e entrar"}
-              </Button>
-            </form>
-          ) : emailSent ? (
-            <div className="flex flex-col items-center gap-3 py-6 text-center">
-              <MailCheck className="h-10 w-10 text-primary" />
-              <p className="text-sm text-muted-foreground">
-                Se <strong className="text-foreground">{email}</strong> tiver acesso ao {tenant.name},
-                o link para definir a senha chega em instantes. Confira também a caixa de spam.
-              </p>
-              <Button variant="ghost" size="sm" onClick={() => setEmailSent(false)}>
-                Usar outro e-mail
-              </Button>
-            </div>
-          ) : (
-            <form onSubmit={requestLink} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="email" className="text-foreground font-medium">Seu e-mail</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="seu@email.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="bg-secondary/50 border-border focus:border-primary focus:ring-primary"
-                />
-                <p className="text-[11px] text-muted-foreground">
-                  Use o mesmo e-mail que você informou ao aceitar a proposta.
-                </p>
-              </div>
-              <Button
-                type="submit"
-                className="w-full gradient-solo hover:opacity-90 text-white font-semibold h-11 shadow-lg"
-                disabled={busy}
-              >
-                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Receber o link de acesso"}
-              </Button>
-            </form>
-          )}
-
-          <p className="text-xs text-center text-muted-foreground mt-6">
-            Já tem senha?{" "}
-            <button className="text-primary hover:underline" onClick={() => navigate("/login")}>
-              Entrar
-            </button>
+          <Button type="submit" className="h-11 w-full font-semibold" disabled={busy}>
+            {busy ? <RevFins label="Salvando" className="text-primary-foreground" /> : "Salvar e entrar"}
+          </Button>
+        </form>
+      ) : emailSent ? (
+        <div className="flex flex-col items-center gap-3 py-6 text-center">
+          <MailCheck className="h-10 w-10 text-primary" />
+          <p className="text-sm text-muted-foreground">
+            Se <strong className="text-foreground">{email}</strong> tiver acesso ao {tenant.name},
+            o link para definir a senha chega em instantes. Confira também a caixa de spam.
           </p>
-        </CardContent>
-      </Card>
-    </div>
+          <Button variant="ghost" size="sm" onClick={() => setEmailSent(false)}>
+            Usar outro e-mail
+          </Button>
+        </div>
+      ) : (
+        <form onSubmit={requestLink} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="email" className="font-medium">Seu e-mail</Label>
+            <Input
+              id="email"
+              type="email"
+              autoComplete="email"
+              placeholder="seu@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="h-11 bg-card"
+            />
+            <p className="text-[11px] text-muted-foreground">
+              Use o mesmo e-mail que você informou ao aceitar a proposta.
+            </p>
+          </div>
+          <Button type="submit" className="h-11 w-full font-semibold" disabled={busy}>
+            {busy ? <RevFins label="Enviando" className="text-primary-foreground" /> : "Receber o link de acesso"}
+          </Button>
+        </form>
+      )}
+    </AuthShell>
   );
 }

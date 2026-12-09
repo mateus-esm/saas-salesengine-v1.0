@@ -10,7 +10,7 @@
 //   NÃO OFICIAL (sempre aberta)
 //     - WHATSAPP — WhatsApp Web/QR no provider ("canal fornecido")
 //     - Z_API    — Z-API no provider
-//     - Solo API — wpp_instances conectada / conversations.solo_instance_id
+//     - Rev API — wpp_instances conectada / conversations.solo_instance_id
 //
 //   OFICIAL (mantém as 24 h)
 //     - CLOUD_API — WhatsApp Cloud API da Meta
@@ -22,7 +22,7 @@
 // decisão em runtime (ver `providerChannelType` abaixo): o repositório já
 // registrou que `/workspace/{id}/channels` reporta WHATSAPP para canais que
 // são oficialmente conectados (`src/lib/channel-capabilities.ts`, aviso em
-// WHATSAPP). A ponta confiável e sempre presente é a Solo API; a ponta do
+// WHATSAPP). A ponta confiável e sempre presente é a Rev API; a ponta do
 // provider depende do tipo do canal, que segue o mesmo critério da abertura de
 // conversa (SE-REV-004: WHATSAPP/Z_API abrem, CLOUD_API não).
 // ============================================================================
@@ -43,7 +43,7 @@ export const NON_OFFICIAL_CHANNEL_TYPES = ["WHATSAPP", "Z_API"] as const;
 export const SERVICE_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 /**
- * SE-SUP1-2 (#16) — canais de mensageria da Meta. A Solo API é WhatsApp-only:
+ * SE-SUP1-2 (#16) — canais de mensageria da Meta. A Rev API é WhatsApp-only:
  * uma instância conectada NÃO torna Instagram/Messenger "sempre abertos". Para
  * eles vale a regra da Meta: 24 h desde a última mensagem do cliente.
  */
@@ -88,7 +88,7 @@ function channelKindOf(channel: string | null | undefined): ChannelKind {
 export interface ConnectionDescriptor {
   /** Tipo do canal no provider (WHATSAPP | Z_API | CLOUD_API | ...). */
   providerChannelType?: string | null;
-  /** `conversations.solo_instance_id` — a conversa vive numa instância Solo API. */
+  /** `conversations.solo_instance_id` — a conversa vive numa instância Rev API. */
   conversationSoloInstanceId?: string | null;
   /** O tenant tem alguma `wpp_instances` com status 'connected'. */
   hasConnectedSoloInstance?: boolean;
@@ -123,7 +123,7 @@ export interface ServiceWindow {
   expiresAt: Date | null;
 }
 
-/** Conexão não oficial (WhatsApp Web/QR, Z-API ou Solo API) — só vale para WhatsApp. */
+/** Conexão não oficial (WhatsApp Web/QR, Z-API ou Rev API) — só vale para WhatsApp. */
 export function isNonOfficialConnection(
   connection: ConnectionDescriptor,
 ): boolean {
@@ -157,7 +157,7 @@ function toMillis(v: string | Date | null | undefined): number | null {
 /**
  * A decisão final que o chat mostra e pela qual o envio se orienta.
  * `alwaysOpen` vem do tipo de conexão; `open` soma a regra de 24 h quando a
- * conexão é oficial. Canais Meta ignoram qualquer sinal de Solo API.
+ * conexão é oficial. Canais Meta ignoram qualquer sinal de Rev API.
  */
 export function resolveServiceWindow(input: ServiceWindowInput): ServiceWindow {
   const now = input.now ?? Date.now();

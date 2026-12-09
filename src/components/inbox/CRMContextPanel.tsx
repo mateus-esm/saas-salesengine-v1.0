@@ -118,13 +118,7 @@ export function CRMContextPanel({
       <div className="flex-1 min-h-0 overflow-y-auto px-3 pt-3 pb-2 space-y-3">
       {/* SECTION 1 · Lead Identity */}
       <Card className="overflow-hidden">
-        <div
-          className="h-[2px] w-full"
-          style={{
-            background:
-              "linear-gradient(90deg, hsla(14,100%,56%,0.6), hsla(48,91%,53%,0.4), hsla(14,100%,56%,0.6))",
-          }}
-        />
+        <div className="h-[2px] w-full bg-primary/60" />
         <CardHeader className="p-3 pb-2">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
@@ -311,7 +305,7 @@ export function CRMContextPanel({
       {/* SECTIONS 2 + 3 + 4 · Active Opportunities / Opportunity Detail */}
       {session.leadId && <LeadOpportunitiesSection leadId={session.leadId} />}
 
-      {/* T14 — legacy "Copiloto Comercial" skeleton removed to free reading
+      {/* T14 — legacy "Copilot Comercial" skeleton removed to free reading
           real estate for customer records. */}
       </div>
 
@@ -345,7 +339,7 @@ export function CRMContextPanel({
           />
           <Button
             size="sm"
-            className="mt-2 shrink-0 bg-gradient-to-r from-solo-orange to-solo-yellow hover:from-solo-orange/90 hover:to-solo-yellow/90 text-white border-0 shadow-md"
+            className="mt-2 shrink-0 bg-primary hover:bg-primary/90 text-primary-foreground border-0 shadow-md"
             onClick={handleNotesBlur}
             disabled={notes === session.crmData.notes}
           >
@@ -370,7 +364,7 @@ export function CRMContextPanel({
                 size="sm"
                 onClick={handleAddTask}
                 disabled={!newTask.trim()}
-                className="bg-gradient-to-r from-solo-orange to-solo-yellow hover:from-solo-orange/90 hover:to-solo-yellow/90 text-white border-0 shadow-sm"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground border-0 shadow-sm"
               >
                 <Plus className="h-4 w-4" />
               </Button>

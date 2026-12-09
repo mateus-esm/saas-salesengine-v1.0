@@ -279,7 +279,7 @@ export default function OutreachSettings() {
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="gptmaker">Provedor de IA (WhatsApp não oficial)</SelectItem>
-                <SelectItem value="solo">Solo API</SelectItem>
+                <SelectItem value="solo">Rev API</SelectItem>
               </SelectContent>
             </Select>
           </div>

@@ -3,7 +3,7 @@
  *
  * Phone numbers are normalised HERE, before they reach the database, because
  * the column CHECK only rejects obviously-wrong shapes. Sprint 8.5 lost a
- * sprint to numbers stored without the country code: the Solo API accepts them
+ * sprint to numbers stored without the country code: the Rev API accepts them
  * and the message simply never arrives, with no error anywhere.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -55,7 +55,7 @@ export interface ReportRun {
 }
 
 /**
- * Brazilian mobile numbers, to the shape the Solo API needs: digits, country
+ * Brazilian mobile numbers, to the shape the Rev API needs: digits, country
  * code included.
  *
  * Mirrors supabase/functions/_shared/phone.ts. Duplicated deliberately — the

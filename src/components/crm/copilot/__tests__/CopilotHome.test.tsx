@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   undo: vi.fn(),
   send: vi.fn(),
   admin: true,
+  sending: false,
 }));
 
 vi.mock("@/hooks/useCopilotFeed", () => ({
@@ -34,7 +35,7 @@ vi.mock("@/hooks/useCopilotFeed", () => ({
 }));
 
 vi.mock("@/hooks/useCopilotChat", () => ({
-  useCopilotChat: () => ({ turns: [], sending: false, send: mocks.send, reset: vi.fn() }),
+  useCopilotChat: () => ({ turns: [], sending: mocks.sending, send: mocks.send, reset: vi.fn() }),
 }));
 
 vi.mock("@/contexts/AuthContext", () => ({
@@ -60,7 +61,7 @@ describe("CopilotHome", () => {
   it("opens on the greeting and the question", () => {
     const { getByText, getByLabelText } = renderHome();
     expect(getByText("Olá, Mateus")).toBeTruthy();
-    expect(getByText("Entenda como está sua máquina de receita")).toBeTruthy();
+    expect(getByText("Entenda como está seu motor de receita")).toBeTruthy();
     expect(getByLabelText("Pergunta para o Copilot")).toBeTruthy();
   });
 
@@ -93,5 +94,19 @@ describe("CopilotHome", () => {
     mocks.admin = false;
     const { container } = renderHome();
     expect(container.textContent).not.toContain("Configurar");
+  });
+
+  // Sprint 19 · Rev 2 — o Copilot vivo: o estado segue o trabalho real.
+  it("Rev 2: com decisão pendente, o Copilot mostra 'Sua vez'", () => {
+    mocks.sending = false;
+    const { container } = render(<MemoryRouter><CopilotHome /></MemoryRouter>);
+    expect(container.querySelector("rev-presence")!.getAttribute("state")).toBe("waiting");
+  });
+
+  it("Rev 2: enquanto responde, o Copilot acelera", () => {
+    mocks.sending = true;
+    const { container } = render(<MemoryRouter><CopilotHome /></MemoryRouter>);
+    expect(container.querySelector("rev-presence")!.getAttribute("state")).toBe("working");
+    mocks.sending = false;
   });
 });

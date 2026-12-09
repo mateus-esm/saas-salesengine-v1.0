@@ -52,21 +52,21 @@ Garantir que sua equipe, seus números e seu atendimento estejam prontos antes d
   {
     slug: "inicio-copiloto",
     module: "Comece por aqui",
-    title: "Início e Copiloto",
-    summary: "A tela de abertura: Copiloto ou grade de módulos, e como navegar.",
+    title: "Início e Copilot",
+    summary: "A tela de abertura: Copilot ou grade de módulos, e como navegar.",
     order: 2,
     body_md: `## O que é
 
-A tela Início (\`/home\`) é a abertura do aplicativo. Ela tem dois modos: se a sua equipe tem o agente de CRM ativado, você vê o **Copiloto**; senão, vê uma **grade de cartões** com os módulos (Central de Chat, Pipeline CRM, Dashboard, AI Studio, Webhooks, Billing, Central de Ajuda).
+A tela Início (\`/home\`) é a abertura do aplicativo. Ela tem dois modos: se a sua equipe tem o agente de CRM ativado, você vê o **Copilot**; senão, vê uma **grade de cartões** com os módulos (Central de Chat, Pipeline CRM, Dashboard, AI Studio, Webhooks, Billing, Central de Ajuda).
 
 ## Para que serve
 
-É o ponto de partida de todo dia: daqui você chega a qualquer módulo em um clique, ou conversa com o Copiloto.
+É o ponto de partida de todo dia: daqui você chega a qualquer módulo em um clique, ou conversa com o Copilot.
 
 ## Passo a passo
 
 1. Abra o menu **Início**.
-2. Se aparecer o Copiloto, interaja por ali — os módulos continuam abaixo.
+2. Se aparecer o Copilot, interaja por ali — os módulos continuam abaixo.
 3. Se aparecer a grade, clique no cartão do módulo desejado (alguns abrem em nova aba).
 4. O endereço antigo \`/copiloto\` redireciona automaticamente para cá — atualize seus favoritos.
 
@@ -74,7 +74,7 @@ A tela Início (\`/home\`) é a abertura do aplicativo. Ela tem dois modos: se a
 
 - **Clicar em Toolkit ou Clube Solo e nada acontecer**: estão com selo "Em Breve" e ainda não abrem — é esperado.
 - **Não ver AI Studio, Webhooks ou Billing na grade**: esses cartões só aparecem para administradores.
-- **Esperar o Copiloto e ver só cartões** (ou o inverso): depende de uma configuração da equipe, fale com o administrador.`,
+- **Esperar o Copilot e ver só cartões** (ou o inverso): depende de uma configuração da equipe, fale com o administrador.`,
   },
   {
     slug: "dashboard",

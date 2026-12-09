@@ -55,6 +55,7 @@ export function CopilotHome() {
 
         <CopilotChat
           greeting={firstName ? `Olá, ${firstName}` : "Olá"}
+          waitingHuman={(feed?.pending?.length ?? 0) > 0}
           footer={
             <button
               type="button"

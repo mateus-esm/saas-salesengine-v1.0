@@ -56,3 +56,4 @@ Planning/Assets/repair_report_solo_energia.md
 
 # local scratch: caches, backups and data dumps never go to git
 tmp/
+.superpowers/

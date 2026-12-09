@@ -8,8 +8,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Bot, User, Globe, MessageCircle, MoreVertical, Archive, ArchiveRestore, Trash2 } from "lucide-react";
+import { User, Globe, MessageCircle, MoreVertical, Archive, ArchiveRestore, Trash2 } from "lucide-react";
 import { ChatSession, ConversationStatus } from "@/types/chat";
+import { RevSymbol } from "@/components/brand/RevSymbol";
 import { cn } from "@/lib/utils";
 import { isToday, isYesterday, format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -261,12 +262,12 @@ export function ChatListItem({
         <div className="flex items-center gap-2 mt-2">
           {/* Status Badge */}
           {session.status === "bot_handling" ? (
-            <Badge variant="secondary" className="gap-1 text-xs bg-gradient-to-r from-solo-orange/15 to-solo-yellow/10 text-orange-700 dark:from-solo-orange/15 dark:to-solo-yellow/10 dark:text-orange-300 ring-1 ring-solo-orange/20">
-              <Bot className="h-3 w-3" />
-              {session.agentName || 'Solo AI'}
+            <Badge variant="secondary" className="gap-1 text-xs bg-primary/10 text-[hsl(11_85%_38%)] dark:text-rev-copilot ring-1 ring-primary/25">
+              <RevSymbol size={12} lead="copilot" />
+              {session.agentName || 'Rev Copilot'}
             </Badge>
           ) : session.status === "human_handling" ? (
-            <Badge variant="secondary" className="gap-1 text-xs bg-orange-100 text-orange-700 dark:bg-orange-500/10 dark:text-orange-300/90 dark:ring-1 dark:ring-orange-500/20">
+            <Badge variant="secondary" className="gap-1 text-xs bg-foreground/[0.06] text-foreground ring-1 ring-foreground/15">
               <User className="h-3 w-3" />
               {attendantName || 'Sem Atendente'}
             </Badge>
@@ -284,7 +285,7 @@ export function ChatListItem({
 
           {/* Unread Badge */}
           {session.unreadCount > 0 && (
-            <Badge className="h-5 min-w-5 flex items-center justify-center text-xs bg-gradient-to-br from-solo-orange to-solo-yellow text-white border-0 shadow-sm">
+            <Badge className="h-5 min-w-5 flex items-center justify-center text-xs bg-primary text-primary-foreground border-0 shadow-sm">
               {session.unreadCount}
             </Badge>
           )}
