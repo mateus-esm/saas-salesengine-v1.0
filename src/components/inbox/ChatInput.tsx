@@ -336,7 +336,7 @@ export function ChatInput({ onSend, disabled, placeholder = "Digite sua mensagem
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <div className="text-solo-orange h-5 w-5 flex items-center justify-center">
+                      <div className="text-primary h-5 w-5 flex items-center justify-center">
                         <CheckCircle2 className="h-4 w-4" />
                       </div>
                     </TooltipTrigger>
@@ -349,7 +349,7 @@ export function ChatInput({ onSend, disabled, placeholder = "Digite sua mensagem
               {(message.trim() || pendingFile) ? (
                 <Button
                   size="icon"
-                  className="h-9 w-9 bg-gradient-to-br from-solo-orange to-solo-yellow hover:from-solo-orange/90 hover:to-solo-yellow/90 text-white border-0 shadow-md"
+                  className="h-9 w-9 bg-primary hover:bg-primary/90 text-primary-foreground border-0 shadow-md"
                   onClick={handleSend}
                   disabled={disabled || isUploading}
                 >

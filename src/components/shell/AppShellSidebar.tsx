@@ -20,6 +20,8 @@ import {
 } from "@/components/ui/sidebar";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { TenantLogo } from "@/components/TenantLogo";
+import { RevSymbol } from "@/components/brand/RevSymbol";
+import { PoweredBySolo } from "@/components/brand/PoweredBySolo";
 import { isNavItemActive, type NavGroup, type NavItem } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import { useNavGroups } from "./useNavGroups";
@@ -196,7 +198,8 @@ export function AppShellSidebar() {
     <Sidebar collapsible={isMobile ? "offcanvas" : mode} aria-label="Navegação principal">
       <SidebarHeader className="h-14 justify-center border-b border-sidebar-border px-3">
         <Link to="/home" aria-label="Ir para a página inicial" className="flex items-center overflow-hidden">
-          <TenantLogo className="h-8 group-data-[collapsible=icon]:hidden" />
+          <TenantLogo showName className="h-7 group-data-[collapsible=icon]:hidden" />
+          <RevSymbol size={24} title="Rev" className="hidden group-data-[collapsible=icon]:block" />
         </Link>
       </SidebarHeader>
       <SidebarContent>
@@ -206,9 +209,7 @@ export function AppShellSidebar() {
       </SidebarContent>
       <SidebarFooter>
         <ModeButton mode={mode} onToggle={() => setMode(mode === "icon" ? "offcanvas" : "icon")} />
-        <p className="px-2 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
-          © {new Date().getFullYear()} Solo Ventures. Todos os direitos reservados.
-        </p>
+        <PoweredBySolo className="px-2 pb-1 text-[11px] group-data-[collapsible=icon]:hidden" />
       </SidebarFooter>
     </Sidebar>
   );

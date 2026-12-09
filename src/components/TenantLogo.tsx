@@ -1,31 +1,27 @@
 import { useTenant } from '@/contexts/TenantContext';
-import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
-import soloLogoLight from '@/assets/solo-ventures-logo-light.png';
-import soloLogoDark from '@/assets/solo-ventures-logo.png';
+import { RevLogo } from '@/components/brand/RevLogo';
 
 interface TenantLogoProps {
   className?: string;
+  /** Mostra o nome do ambiente (nicho) ao lado do logo do Rev. */
   showName?: boolean;
 }
 
+/**
+ * Sprint 19 · Rev 2 — todo ambiente é um ambiente do Rev: o logo é sempre o
+ * do Rev e, num nicho, o nome do nicho aparece discreto ao lado.
+ */
 export function TenantLogo({ className, showName = false }: TenantLogoProps) {
   const { tenant } = useTenant();
-  const { resolvedTheme } = useTheme();
-  
-  // Use Solo Ventures logo for all tenants - light version for dark mode
-  const logoSrc = resolvedTheme === 'dark' ? soloLogoLight : soloLogoDark;
+  const niche = tenant.id !== 'default' ? tenant.name : null;
 
   return (
-    <div className={cn('flex items-center gap-2', className)}>
-      <img
-        src={logoSrc}
-        alt="Solo Ventures Logo"
-        className="h-10 w-auto object-contain max-w-[180px]"
-      />
-      {showName && (
-        <span className="text-lg font-semibold text-foreground">
-          {tenant.name}
+    <div className={cn('flex items-center gap-2.5', className)}>
+      <RevLogo className="h-full max-h-8 w-auto" />
+      {showName && niche && (
+        <span className="truncate border-l border-border pl-2.5 text-xs font-medium text-muted-foreground">
+          {niche}
         </span>
       )}
     </div>

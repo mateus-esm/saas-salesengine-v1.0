@@ -345,7 +345,7 @@ export function CRMContextPanel({
           />
           <Button
             size="sm"
-            className="mt-2 shrink-0 bg-gradient-to-r from-solo-orange to-solo-yellow hover:from-solo-orange/90 hover:to-solo-yellow/90 text-white border-0 shadow-md"
+            className="mt-2 shrink-0 bg-primary hover:bg-primary/90 text-primary-foreground border-0 shadow-md"
             onClick={handleNotesBlur}
             disabled={notes === session.crmData.notes}
           >
@@ -370,7 +370,7 @@ export function CRMContextPanel({
                 size="sm"
                 onClick={handleAddTask}
                 disabled={!newTask.trim()}
-                className="bg-gradient-to-r from-solo-orange to-solo-yellow hover:from-solo-orange/90 hover:to-solo-yellow/90 text-white border-0 shadow-sm"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground border-0 shadow-sm"
               >
                 <Plus className="h-4 w-4" />
               </Button>

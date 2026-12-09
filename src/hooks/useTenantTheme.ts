@@ -1,34 +1,30 @@
 import { useEffect } from 'react';
 import { useTenant } from '@/contexts/TenantContext';
-import { pickForeground } from '@/lib/contrast';
+import { foregroundFor, resolvePrimary } from '@/lib/brandColor';
 
+/**
+ * Pinta a cor primária do nicho por cima dos tokens.
+ *
+ * Sprint 19 · Rev 2 — o laranja Solo legado (ainda no banco) vira o Laranja
+ * Rev, e o hover/acento deixa de ser laranja: na IDV o laranja é o ponto de
+ * ignição (~4% da tela), não a cor das superfícies. `--accent` volta a ser o
+ * neutro de index.css.
+ */
 export function useTenantTheme() {
   const { tenant } = useTenant();
 
   useEffect(() => {
     const root = document.documentElement;
-    
-    // Override primary color with tenant color
-    root.style.setProperty('--primary', tenant.primaryColor);
-    
-    // Calculate lighter/darker variants for hover states
-    const [h, s, l] = tenant.primaryColor.split(' ').map(v => parseFloat(v));
-    
-    // Primary foreground: whichever of white / near-black reads better
-    root.style.setProperty('--primary-foreground', pickForeground(tenant.primaryColor));
-    
-    // Accent color (slightly lighter version of primary)
-    const accent = `${h} ${s}% ${Math.min(l + 10, 95)}%`;
-    root.style.setProperty('--accent', accent);
-    root.style.setProperty('--accent-foreground', pickForeground(accent));
+    const primary = resolvePrimary(tenant.primaryColor);
 
-    
+    root.style.setProperty('--primary', primary);
+    root.style.setProperty('--primary-foreground', foregroundFor(primary));
+    root.style.setProperty('--ring', primary);
+
     return () => {
-      // Cleanup - restore defaults when component unmounts
       root.style.removeProperty('--primary');
       root.style.removeProperty('--primary-foreground');
-      root.style.removeProperty('--accent');
-      root.style.removeProperty('--accent-foreground');
+      root.style.removeProperty('--ring');
     };
   }, [tenant]);
 

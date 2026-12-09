@@ -16,6 +16,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Instrument Sans', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
@@ -58,6 +59,15 @@ export default {
           dark: "hsl(var(--gold-dark))",
         },
         surface: "hsl(var(--surface))",
+        rev: {
+          orange: "hsl(var(--rev-orange))",
+          graphite: "hsl(var(--rev-graphite))",
+          human: "hsl(var(--rev-human))",
+          automation: "hsl(var(--rev-automation))",
+          "automation-2": "hsl(var(--rev-automation-2))",
+          attention: "hsl(var(--rev-attention))",
+          copilot: "hsl(var(--rev-copilot-text))",
+        },
         solo: {
           orange: "hsl(var(--solo-orange))",
           yellow: "hsl(var(--solo-yellow))",

@@ -1,35 +1,14 @@
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-import logoDark from "@/assets/solo-ventures-logo.png";
-import logoLight from "@/assets/solo-ventures-logo-light.png";
+import { RevLogo } from "@/components/brand/RevLogo";
 
 interface LogoProps {
   className?: string;
+  /** Mantido por compatibilidade; o nome acessível é sempre "Rev". */
   alt?: string;
 }
 
-export const Logo = ({ className = "h-8", alt = "Solo Ventures" }: LogoProps) => {
-  /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
-  const { theme, systemTheme, resolvedTheme } = useTheme() as any;
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Evita flash e tenta prever o tema inicial
-  if (!mounted) {
-    const prefersDark = typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-    return <img src={prefersDark ? logoLight : logoDark} alt={alt} className={className} />;
-  }
-
-  // Usa resolvedTheme quando disponível; fallback para classe do <html>
-  const currentTheme = (resolvedTheme ?? (theme === "system" ? systemTheme : theme))
-    ?? (typeof document !== "undefined" && document.documentElement.classList.contains("dark") ? "dark" : "light");
-  // Logo branca no modo escuro, logo escura no modo claro
-  const logoSrc = currentTheme === "dark" ? logoLight : logoDark;
-
-  return <img src={logoSrc} alt={alt} className={className} />;
-};
+/**
+ * Sprint 19 · Rev 2 — o logo do produto em telas públicas (proposta, relatório,
+ * discovery). O nome segue a cor do texto, então vale para claro e escuro sem
+ * trocar de arquivo.
+ */
+export const Logo = ({ className = "h-8" }: LogoProps) => <RevLogo className={className} />;

@@ -336,7 +336,7 @@ export const DatabaseView = () => {
             <Button
               size="sm"
               onClick={() => setShowAddModal(true)}
-              className="border-0 bg-gradient-to-r from-solo-orange to-solo-yellow text-white shadow-sm hover:from-solo-orange/90 hover:to-solo-yellow/90"
+              className="border-0 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
             >
               <UserPlus className="mr-2 h-4 w-4" />
               Adicionar Contato

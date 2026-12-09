@@ -633,7 +633,7 @@ const Billing = () => {
             {/* Solo Scale - DESTAQUE */}
             <Card className="relative border-2 border-primary shadow-[var(--shadow-elegant)] transform scale-105">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                <Badge className="bg-gradient-to-r from-primary to-[hsl(45_100%_60%)] text-primary-foreground px-4 py-1 font-bold">
+                <Badge className="bg-primary text-primary-foreground px-4 py-1 font-bold">
                   Mais Popular
                 </Badge>
               </div>
@@ -686,7 +686,7 @@ const Billing = () => {
                 </ul>
 
                 <Button 
-                  className="w-full bg-gradient-to-r from-primary to-[hsl(45_100%_60%)] hover:opacity-90 transition-opacity"
+                  className="w-full bg-primary hover:opacity-90 transition-opacity"
                   onClick={() => handleUpgradePlan(2)}
                   disabled={processing}
                 >

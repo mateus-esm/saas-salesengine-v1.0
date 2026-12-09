@@ -295,7 +295,7 @@ export function ConversationHeader({
           className={cn(
             "gap-2 h-8",
             !isBotHandling &&
-              "bg-gradient-to-r from-solo-orange to-solo-yellow hover:from-solo-orange/90 hover:to-solo-yellow/90 text-white border-0 shadow-md"
+              "bg-primary hover:bg-primary/90 text-primary-foreground border-0 shadow-md"
           )}
         >
           {isBotHandling ? (

@@ -140,14 +140,14 @@ const Home = () => {
         <div className="border-b border-border bg-card">
           <div className="container mx-auto px-4 py-12 md:py-16 text-center">
             <h1 className="text-3xl md:text-4xl font-bold mb-3">
-              <span className="text-gradient-solo">{tenant.name}</span>
+              <span className="text-primary">{tenant.name}</span>
             </h1>
             <p className="text-lg text-muted-foreground mb-2">
               {equipe?.nome || "Assistente"} • Sua máquina de vendas automatizada
             </p>
             <p className="text-sm text-muted-foreground flex items-center justify-center gap-1.5">
               {profile?.nome_completo} • Powered by Solo Ventures{" "}
-              <Zap className="h-4 w-4 text-solo-orange fill-solo-orange" />
+              <Zap className="h-4 w-4 text-primary fill-primary" />
             </p>
           </div>
         </div>
