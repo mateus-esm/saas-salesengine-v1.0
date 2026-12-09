@@ -1,24 +1,19 @@
 {
-  "name": "Solo Rev — Motor de Receita",
-  "short_name": "Solo Rev",
-  "description": "Anúncio, agente, CRM e automação num lugar só. Um produto da Solo Ventures.",
-  "start_url": "/",
+  "name": "Rev — Seu motor de receita",
+  "short_name": "Rev",
+  "description": "Times. Agentes. Automações. Um só motor de receita. Powered by Solo Ventures.",
+  "id": "/",
+  "start_url": "/home",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#FF7700",
+  "background_color": "#141414",
+  "theme_color": "#141414",
   "orientation": "portrait-primary",
+  "categories": ["business", "productivity"],
   "icons": [
-    {
-      "src": "/solo-ventures-icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/solo-ventures-icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "/rev-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/rev-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/rev-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
