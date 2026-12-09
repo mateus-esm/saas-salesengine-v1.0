@@ -429,7 +429,7 @@ serve(async (req) => {
           .maybeSingle();
         if (error) throw error;
         if (!instance || instance.equipe_id !== caller.equipeId) {
-          throw new HttpError("Instância Solo inexistente neste time");
+          throw new HttpError("Instância Rev API inexistente neste time");
         }
       }
       const { data, error } = await supabase.from(

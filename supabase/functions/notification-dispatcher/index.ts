@@ -336,7 +336,7 @@ async function recipientEmails(db: SupabaseClient, d: Delivery): Promise<string[
  *
  * The bug this fixes: these phones are typed by a human ("85996487923"), unlike
  * lead phones which arrive from the webhook already normalized. Stripping
- * non-digits left them without the country code, the Solo API accepted them and
+ * non-digits left them without the country code, the Rev API accepted them and
  * returned a message key, we recorded `sent` — and nothing ever arrived,
  * because the JID does not exist.
  *

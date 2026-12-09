@@ -27,13 +27,13 @@ async function resolveSoloLine(ctx: ResolveCtx): Promise<ResolveLineResult> {
     if (!data) {
       return {
         errorCode: "line_not_found",
-        detail: "Instância Solo configurada não existe.",
+        detail: "Instância Rev API configurada não existe.",
       };
     }
     if (data.equipe_id !== ctx.equipeId) {
       return {
         errorCode: "line_other_team",
-        detail: "Instância Solo pertence a outra equipe.",
+        detail: "Instância Rev API pertence a outra equipe.",
       };
     }
     instance = data as Instance;

@@ -93,24 +93,24 @@ Deno.test("Solo: só key.id confirma; 4xx recusa, 503 retry, abort é incerto", 
   );
   assertEquals(classifySoloResult({ ok: true }).outcome, "unknown");
   assertEquals(
-    classifySoloResult({ ok: false, error: "Solo API returned 400: bad" })
+    classifySoloResult({ ok: false, error: "Rev API returned 400: bad" })
       .retryable,
     false,
   );
   assertEquals(
-    classifySoloResult({ ok: false, error: "Solo API returned 503: down" })
+    classifySoloResult({ ok: false, error: "Rev API returned 503: down" })
       .retryable,
     true,
   );
   assertEquals(
     classifySoloResult({
       ok: false,
-      error: "Solo API error: operation aborted",
+      error: "Rev API error: operation aborted",
     }).outcome,
     "unknown",
   );
   assertEquals(
-    classifySoloResult({ ok: false, error: "Solo API error: dns" }).outcome,
+    classifySoloResult({ ok: false, error: "Rev API error: dns" }).outcome,
     "unreachable",
   );
 });

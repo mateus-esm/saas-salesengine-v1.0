@@ -200,7 +200,7 @@ export async function sendViaSolo(
       const text = await response.text();
       return {
         ok: false,
-        error: `Solo API returned ${response.status}: ${
+        error: `Rev API returned ${response.status}: ${
           text.substring(0, 200)
         }`,
       };
@@ -210,7 +210,7 @@ export async function sendViaSolo(
     const providerMessageId = data?.key?.id;
 
     if (!providerMessageId) {
-      return { ok: false, error: "Solo API response missing key.id" };
+      return { ok: false, error: "Rev API response missing key.id" };
     }
 
     console.log(
@@ -223,7 +223,7 @@ export async function sendViaSolo(
     return { ok: true, providerMessageId };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    return { ok: false, error: `Solo API error: ${message}` };
+    return { ok: false, error: `Rev API error: ${message}` };
   } finally {
     clearTimeout(timeout);
   }
@@ -282,13 +282,13 @@ export async function sendButtonsViaSolo(
     });
     if (!response.ok) {
       const text = await response.text();
-      return { ok: false, error: `Solo API returned ${response.status}: ${text.substring(0, 200)}` };
+      return { ok: false, error: `Rev API returned ${response.status}: ${text.substring(0, 200)}` };
     }
     const data = await response.json().catch(() => null);
     const providerMessageId = data?.key?.id;
-    if (!providerMessageId) return { ok: false, error: "Solo API response missing key.id" };
+    if (!providerMessageId) return { ok: false, error: "Rev API response missing key.id" };
     return { ok: true, providerMessageId };
   } catch (err) {
-    return { ok: false, error: `Solo API error: ${err instanceof Error ? err.message : String(err)}` };
+    return { ok: false, error: `Rev API error: ${err instanceof Error ? err.message : String(err)}` };
   }
 }

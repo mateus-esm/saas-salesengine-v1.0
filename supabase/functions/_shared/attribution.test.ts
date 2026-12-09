@@ -46,7 +46,7 @@ Deno.test("recordTouch devolve o toque gravado", async () => {
   assertEquals(r?.touch_id, "t");
 });
 
-// Sprint 11 · T51 — o anúncio clique-para-WhatsApp. Sem instância da Solo API na
+// Sprint 11 · T51 — o anúncio clique-para-WhatsApp. Sem instância da Rev API na
 // produção (12/09), estes formatos são o que o teste consegue provar.
 Deno.test("whatsappAdReferral lê o referral da Cloud API", () => {
   assertEquals(

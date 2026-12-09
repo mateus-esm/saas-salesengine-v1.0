@@ -11,14 +11,14 @@ import {
 // These tests exist because of a real production failure. The notification
 // dispatcher and the admin test-send each rolled their own phone handling that
 // only stripped non-digits, so a number typed by a human — "85996487923", the
-// way anyone writes it in Brazil — went to the Solo API without a country code.
+// way anyone writes it in Brazil — went to the Rev API without a country code.
 //
 // The API accepts it and returns a message key, so we recorded the delivery as
 // `sent`. Nothing ever arrived: the JID does not exist. A silent success is the
 // worst possible failure mode for a notification system, which is why the rule
 // now has tests instead of living implicitly inside two webhooks.
 //
-// Ground truth for the format is the Solo API reference, which documents
+// Ground truth for the format is the Rev API reference, which documents
 // `{ "number": "5511999999999" }` — country code included.
 // ============================================================================
 

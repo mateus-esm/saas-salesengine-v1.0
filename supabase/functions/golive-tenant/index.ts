@@ -212,7 +212,7 @@ async function contractFromOnboarding(
 }
 
 /**
- * "Seu Solo Rev está no ar."
+ * "Seu Rev está no ar."
  *
  * Diz o que passou a funcionar antes de falar de dinheiro — a regra de texto do
  * produto — e deixa explícito quando a assinatura começa. Um cliente que sabe a

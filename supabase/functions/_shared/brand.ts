@@ -6,23 +6,29 @@
 // virava uma caça a literais, e o gêmeo em src/config/brand.ts existe pela
 // mesma razão do lado do app.
 //
-// PRODUTO ≠ EMPRESA. Solo Rev é o software; Solo Ventures é quem emite a nota e
+// Sprint 19 · Rev 2 — o produto passa a ser só Rev.
+//
+// PRODUTO ≠ EMPRESA. Rev é o software; Solo Ventures é quem emite a nota e
 // assina o remetente do e-mail. Colapsar os dois num nome só quebraria a
 // cobrança, então eles são campos separados de propósito.
 // ============================================================================
 
 export const BRAND = {
   /** O software. Rev de Receita e de Revolução: o produto é um motor de receita. */
-  product: "Solo Rev",
+  product: "Rev",
+  /** A inteligência dentro do produto. */
+  copilot: "Rev Copilot",
   /** Quem fatura, emite nota e assina o e-mail. */
   company: "Solo Ventures",
-  tagline: "Motor de Receita",
+  tagline: "Seu motor de receita",
+  slogan: "Times. Agentes. Automações. Um só motor de receita.",
   /**
-   * O laranja Solo. É a conversão exata de `--primary: 28 100% 50%` em
-   * src/index.css — o e-mail e o app usam literalmente a mesma cor, em vez de
-   * dois laranjas parecidos que ninguém percebe estarem diferentes.
+   * Laranja Rev (IDV Rev 2). É a conversão exata de `--primary: 14 100% 56%`
+   * em src/index.css — o e-mail e o app usam literalmente a mesma cor.
    */
-  color: "#FF7700",
+  color: "#FF481E",
+  /** Grafite: texto sobre o laranja (contraste 5,4:1; branco dá só 3,4:1). */
+  graphite: "#141414",
 } as const;
 
 /**

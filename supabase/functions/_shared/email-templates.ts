@@ -74,8 +74,29 @@ function linkify(escaped: string): string {
   );
 }
 
+/**
+ * Sprint 19 · Rev 2 — a cor do texto sobre a cor da marca, pelo contraste WCAG.
+ * Branco sobre o Laranja Rev dá só 3,4:1; a IDV manda grafite (5,4:1). Uma cor
+ * de nicho escura continua com texto branco.
+ */
+export function foregroundOn(hex: string): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return "#ffffff";
+  const n = parseInt(m[1], 16);
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  };
+  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  const g = 0.0080; // luminância de #141414
+  const onWhite = 1.05 / (L + 0.05);
+  const onGraphite = (L + 0.05) / (g + 0.05);
+  return onGraphite > onWhite ? BRAND.graphite : "#ffffff";
+}
+
 export function renderEmail(input: EmailInput): { subject: string; html: string } {
   const brandColor = input.brandColor || BRAND.color;
+  const onBrand = foregroundOn(brandColor);
   const company = input.companyName ?? BRAND.company;
   const badge = BADGE[input.severity] ?? BADGE.info;
   const cta = CTA_LABEL[input.severity] ?? "Ver detalhes";
@@ -86,7 +107,7 @@ export function renderEmail(input: EmailInput): { subject: string; html: string 
   const button = input.actionUrl
     ? `<tr><td style="padding:4px 32px 32px 32px;">
          <a href="${escapeHtml(input.actionUrl)}"
-            style="display:inline-block;background:${brandColor};color:#ffffff;text-decoration:none;
+            style="display:inline-block;background:${brandColor};color:${onBrand};text-decoration:none;
                    padding:13px 26px;border-radius:8px;font-weight:600;font-size:15px;">
            ${cta}
          </a>
@@ -95,9 +116,9 @@ export function renderEmail(input: EmailInput): { subject: string; html: string 
 
   // O rodapé só nomeia a empresa quando o cabeçalho não é ela. Numa equipe
   // white-label o cliente lê o nicho no topo e "produto da Solo Ventures"
-  // embaixo; sem white-label, repetir "Solo Rev · Solo Rev" seria ruído.
-  const attribution = input.brandName === company
-    ? escapeHtml(company)
+  // embaixo; sem white-label, o produto assina "powered by" a empresa (IDV Rev 2).
+  const attribution = input.brandName === company || input.brandName === BRAND.product
+    ? `${escapeHtml(BRAND.product)} · powered by ${escapeHtml(company)}`
     : `${escapeHtml(input.brandName)} é um produto da ${escapeHtml(company)}`;
 
   const html = `<!doctype html>
@@ -112,8 +133,8 @@ export function renderEmail(input: EmailInput): { subject: string; html: string 
                     box-shadow:0 1px 3px rgba(0,0,0,0.08);">
 
         <!-- Faixa da marca. Sempre a mesma cor, independente do assunto. -->
-        <tr><td style="background:${brandColor};padding:18px 32px;">
-          <span style="font-size:15px;font-weight:700;color:#ffffff;
+        <tr><td style="background:${brandColor};color:${onBrand};padding:18px 32px;">
+          <span style="font-size:15px;font-weight:700;color:${onBrand};
                        letter-spacing:.14em;text-transform:uppercase;">
             ${escapeHtml(input.brandName)}
           </span>
