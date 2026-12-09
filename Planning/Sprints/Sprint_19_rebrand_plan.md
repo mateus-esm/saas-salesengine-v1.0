@@ -49,3 +49,27 @@ e emite nota continua sendo a Solo Ventures (`BRAND.company`).
 7. Copilot vivo: avatar animado no chat do Início, com estado ligado ao trabalho real.
 8. Texto: Solo API → Rev API, Solo AI → Rev Copilot, Copiloto → Copilot, Solo Rev → Rev.
 9. Servidor: `_shared/brand.ts`, e-mails, mensagem de go-live, textos de erro.
+
+## Entregue (branch `feat/sprint19-rev2-rebrand`)
+
+Ativos e PWA · tokens e tipografia · `BRAND` (app e servidor) · componentes
+`RevLogo/RevSymbol/RevPresence/RevFins/PoweredBySolo/AuthShell` · Login e
+Definir senha novos · Copilot vivo no Início · Inbox em "quem conduz" ·
+textos (Rev API, Rev Copilot, Copilot) · e-mail com texto grafite e cor de
+nicho válida · documentos por link sempre claros · guardas de teste contra a
+volta da marca antiga e do degradê.
+
+## Pendências fora do código
+
+- [ ] Deploy do front (Netlify) depois do merge.
+- [ ] Deploy das edge functions alteradas: `notification-dispatcher`,
+      `golive-tenant`, `outreach`, `manage-solo-instances`, `solo-wpp-webhook`,
+      `sync-chat-history` e as que importam `_shared/brand.ts`,
+      `_shared/email-templates.ts`, `_shared/solo-sender.ts`, `_shared/outreach/*`.
+- [ ] Conferir `system_settings.PLATFORM_NAME` (e a env `PLATFORM_NAME`): se
+      disser "Solo Rev", trocar para "Rev" — ela vence a constante no e-mail.
+- [ ] Nomes dos planos em `subscription_plans` ("Solo Starter/Scale/Pro"):
+      decidir se viram "Rev …" (dado de cobrança; precisa de aprovação).
+- [ ] `niches.primary_color` ainda é o laranja Solo legado; o front e o e-mail
+      traduzem, mas dá para gravar `11.2 100% 55.9%` quando for conveniente.
+- [ ] Checklist da IDV: revbysolo.com/.com.br, @revbysolo, INPI, logo Solo em vetor.
