@@ -374,7 +374,7 @@ export const SortableFieldRow = ({
       <div>
         <div className="flex items-center gap-1">
           <Label className="text-xs text-muted-foreground">
-            Descrição (treina o copiloto)
+            Descrição (treina o Copilot)
           </Label>
           <TooltipProvider>
             <Tooltip>
@@ -382,7 +382,7 @@ export const SortableFieldRow = ({
                 <Info className="h-3 w-3 text-muted-foreground/60 hover:text-foreground cursor-help" />
               </TooltipTrigger>
               <TooltipContent side="right" className="max-w-[240px] text-xs">
-                Use este campo para dar contexto ao copiloto sobre o que esta informação significa.
+                Use este campo para dar contexto ao Copilot sobre o que esta informação significa.
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>

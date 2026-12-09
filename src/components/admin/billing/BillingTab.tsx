@@ -159,7 +159,7 @@ export function AdminBillingTab() {
                       </div>
                       <div className="flex items-center gap-3 mt-1 text-[11px] text-muted-foreground flex-wrap">
                         <span>Atend. {formatCredits(t.whatsapp_balance)}</span>
-                        <span>Copiloto {formatCredits(t.copilot_balance)}</span>
+                        <span>Copilot {formatCredits(t.copilot_balance)}</span>
                         <span className={overSeats ? "text-amber-600 font-medium" : ""}>
                           {t.seats_used}
                           {t.seat_limit != null ? `/${t.seat_limit}` : ""} usuários

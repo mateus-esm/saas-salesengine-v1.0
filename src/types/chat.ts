@@ -36,7 +36,7 @@ export interface ChatSession {
   isOnline?: boolean;
   /**
    * SE-REV-006 — a conexão do canal é não oficial (WhatsApp Web/QR, Z-API ou
-   * Solo API), então a janela não fecha. `isOnline` já vem `true` nesse caso;
+   * Rev API), então a janela não fecha. `isOnline` já vem `true` nesse caso;
    * a flag existe para o indicador dizer POR QUE está aberta.
    */
   isWindowAlwaysOpen?: boolean;

@@ -1,6 +1,6 @@
 // src/components/crm/copilot/CopilotCentralPanel.tsx
 //
-// Sprint 6.3 · Epic 5 — "Central do Copiloto" tab content.
+// Sprint 6.3 · Epic 5 — "Central do Copilot" tab content.
 //
 // Thin container that renders the credit/action ledger inside the per-pipeline
 // CRM workspace. All ledger logic lives in CreditLedgerPanel.
@@ -19,7 +19,7 @@ export function CopilotCentralPanel() {
           </div>
           <div>
             <h2 className="text-lg font-semibold text-foreground">
-              Central do Copiloto
+              Central do Copilot
             </h2>
             <p className="text-xs text-muted-foreground">
               Histórico de ações e consumo de créditos do Copilot.

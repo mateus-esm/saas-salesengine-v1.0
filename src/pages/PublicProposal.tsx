@@ -291,8 +291,8 @@ export default function PublicProposal() {
           />
           <Feature
             icon={Sparkles}
-            title="Copiloto"
-            body="Enquanto o time trabalha, o copiloto move etapas, preenche campos, cria tarefas e avisa quando um negócio está esfriando."
+            title="Copilot"
+            body="Enquanto o time trabalha, o Rev Copilot move etapas, preenche campos, cria tarefas e avisa quando um negócio está esfriando."
           />
           <Feature
             icon={Radio}
@@ -426,7 +426,7 @@ export default function PublicProposal() {
         </h2>
         <p className="text-sm text-muted-foreground mt-2 text-center max-w-2xl mx-auto">
           Todos incluem as duas carteiras de crédito: atendimento (o agente falando com seus
-          clientes) e copiloto (as ações automáticas no CRM).
+          clientes) e Copilot (as ações automáticas no CRM).
         </p>
 
         <div className="grid gap-4 md:grid-cols-3 mt-8">
@@ -469,7 +469,7 @@ export default function PublicProposal() {
                     <strong>{num(p.credits_whatsapp)}</strong> créditos de atendimento
                   </PlanLine>
                   <PlanLine icon={Sparkles}>
-                    <strong>{num(p.credits_copilot)}</strong> créditos de copiloto
+                    <strong>{num(p.credits_copilot)}</strong> créditos de Copilot
                   </PlanLine>
                   <PlanLine icon={Users}>
                     até <strong>{String(meta.seat_limit ?? "—")}</strong> usuários

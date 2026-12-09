@@ -311,7 +311,7 @@ export function CRMContextPanel({
       {/* SECTIONS 2 + 3 + 4 · Active Opportunities / Opportunity Detail */}
       {session.leadId && <LeadOpportunitiesSection leadId={session.leadId} />}
 
-      {/* T14 — legacy "Copiloto Comercial" skeleton removed to free reading
+      {/* T14 — legacy "Copilot Comercial" skeleton removed to free reading
           real estate for customer records. */}
       </div>
 

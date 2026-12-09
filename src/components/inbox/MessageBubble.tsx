@@ -216,14 +216,14 @@ export function MessageBubble({ message }: MessageBubbleProps) {
           {/* Agent name — shows actual sender */}
           {isAgent && (
             <p className="text-xs font-medium mb-1 text-orange-600/80 dark:text-orange-400/80">
-              {message.senderName || 'Solo AI'}
+              {message.senderName || 'Rev Copilot'}
             </p>
           )}
 
           {/* AI label */}
           {isAI && (
             <p className="text-[10px] font-mono mb-1 uppercase tracking-wider text-orange-500/60 dark:text-orange-400/50">
-              {message.senderName || 'Solo AI'}
+              {message.senderName || 'Rev Copilot'}
             </p>
           )}
 

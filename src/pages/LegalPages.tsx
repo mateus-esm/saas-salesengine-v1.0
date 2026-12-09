@@ -4,7 +4,7 @@
 import type { ReactNode } from "react";
 
 const CONTACT = "suporte@soloventures.com.br";
-const UPDATED = "27/11/2026";
+const UPDATED = "09/12/2026";
 
 function LegalShell({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -86,7 +86,15 @@ export function PrivacyPolicy() {
           revogar consentimentos, pelo e-mail {CONTACT}.
         </p>
       </Section>
-      <Section title="7. Compartilhamento">
+      <Section title="7. Encarregado de dados (DPO)">
+        <p>
+          O encarregado pelo tratamento de dados pessoais da Solo Ventures é Mateus Emidio Sombra Maia, com contato
+          pelo e-mail{" "}
+          <a className="underline" href="mailto:mateus@soloenergia.com.br">mateus@soloenergia.com.br</a> e endereço:
+          Unifor Hub, Av. Washington Soares, 1321, Bloco M, Sala 25, Edson Queiroz, Fortaleza - CE, 60750-580, Brasil.
+        </p>
+      </Section>
+      <Section title="8. Compartilhamento">
         <p>
           Compartilhamos dados apenas com provedores necessários à operação (hospedagem, envio de mensagens) e com o
           Meta, quando o cliente ativa as integrações descritas acima.

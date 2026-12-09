@@ -162,7 +162,7 @@ function LiveChannelsSection() {
             <MessageSquare className="w-8 h-8 mx-auto mb-2 text-muted-foreground/40" />
             <p className="text-sm text-muted-foreground">Nenhum canal conectado</p>
             <p className="text-xs text-muted-foreground mt-1">
-              Crie um canal em Novo canal ou conecte uma instancia Solo API abaixo.
+              Crie um canal em Novo canal ou conecte uma instancia Rev API abaixo.
             </p>
             <Button
               size="sm"
@@ -281,7 +281,7 @@ function LiveChannelsSection() {
   );
 }
 
-// ── Solo API — Direct Connection ───────────────────────────────────────────────
+// ── Rev API — Direct Connection ───────────────────────────────────────────────
 interface WppInstance {
   id: string;
   instance_name: string;
@@ -557,7 +557,7 @@ function SoloAPISection() {
             <Plug className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-foreground">Conexão Direta (Solo API)</h3>
+            <h3 className="text-sm font-semibold text-foreground">Conexão Direta (Rev API)</h3>
             <p className="text-xs text-muted-foreground">
               Instâncias conectadas direto à API Solo; cada card mostra o valor mensal.
             </p>

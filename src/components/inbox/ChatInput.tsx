@@ -35,7 +35,7 @@ interface ChatInputProps {
    * O compositor fica travado com a explicação e as saídas reais — enviar
    * seria recusado pela Meta, e a tela não deve prometer o contrário.
    */
-  /** Canal Meta: a Solo API é WhatsApp-only, então o selo de envio não vale. */
+  /** Canal Meta: a Rev API é WhatsApp-only, então o selo de envio não vale. */
   isMetaChannel?: boolean;
   metaWindowClosed?: { channel: string; hasPhone: boolean };
 }
@@ -341,7 +341,7 @@ export function ChatInput({ onSend, disabled, placeholder = "Digite sua mensagem
                       </div>
                     </TooltipTrigger>
                     <TooltipContent side="top" className="text-xs">
-                      Envio garantido via Solo API
+                      Envio garantido via Rev API
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>

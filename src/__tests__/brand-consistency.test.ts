@@ -40,18 +40,46 @@ describe("marca", () => {
 
   it("produto e empresa são nomes diferentes", () => {
     // Colapsar os dois quebraria a nota fiscal: quem fatura é a Solo Ventures,
-    // o que o cliente usa é o Solo Rev.
+    // o que o cliente usa é o Rev.
     expect(BRAND.product).not.toBe(BRAND.company);
-    expect(BRAND.product).toBe("Solo Rev");
+    expect(BRAND.product).toBe("Rev");
+    expect(BRAND.copilot).toBe("Rev Copilot");
     expect(BRAND.company).toBe("Solo Ventures");
+    expect(BRAND.tagline).toBe("Seu motor de receita");
   });
 
   it("o laranja da marca é o mesmo --primary do app", () => {
-    // --primary: 28 100% 50% em src/index.css. hsl(28,100%,50%) = #FF7700.
-    // Se alguém mudar o token e esquecer o e-mail, o e-mail passa a chegar com
-    // uma cor que não é a do produto.
+    // Sprint 19 · Rev 2 — Laranja Rev #FF481E = hsl(14 100% 56%) em
+    // src/index.css. Se alguém mudar o token e esquecer o e-mail, o e-mail
+    // passa a chegar com uma cor que não é a do produto.
     const css = readFileSync("src/index.css", "utf8");
-    expect(css).toMatch(/--primary:\s*28\s+100%\s+50%/);
-    expect(BRAND.color.toUpperCase()).toBe("#FF7700");
+    expect(css).toMatch(/--primary:\s*14\s+100%\s+56%/);
+    expect(BRAND.color.toUpperCase()).toBe("#FF481E");
+    expect(BRAND.graphite.toUpperCase()).toBe("#141414");
   });
+
+  it("o servidor fala o mesmo nome e a mesma cor do app", () => {
+    const server = readFileSync("supabase/functions/_shared/brand.ts", "utf8");
+    expect(server).toContain(`product: "${BRAND.product}"`);
+    expect(server).toContain(`color: "${BRAND.color}"`);
+    expect(server).toContain(`tagline: "${BRAND.tagline}"`);
+  });
+
+  it("o nome antigo do produto não volta (Solo Rev, Solo API, Solo AI, Copiloto)", () => {
+    // Sprint 19 · Rev 2 — o produto é só Rev. O canal próprio de WhatsApp é a
+    // Rev API, o agente é o Rev Copilot ("Copilot" também em português, como
+    // na IDV). Identificadores internos (solo_instance_id, a rota /copiloto)
+    // ficam: não são texto, e mudá-los quebraria dados e links.
+    const OLD = /Solo\s+(Rev|API|AI|SaaS)\b|\bCopiloto\b/;
+    const offenders = sourceFiles("src").filter((f) => OLD.test(readFileSync(f, "utf8")));
+    expect(offenders).toEqual([]);
+  }, 30_000);
+
+  it("o degradê da Solo não entra no produto", () => {
+    // IDV Rev 2: "O degradê não entra no produto" — só campanhas e eventos.
+    const offenders = sourceFiles("src").filter((f) =>
+      /gradient-solo|text-gradient-solo/.test(readFileSync(f, "utf8")),
+    );
+    expect(offenders).toEqual([]);
+  }, 30_000);
 });

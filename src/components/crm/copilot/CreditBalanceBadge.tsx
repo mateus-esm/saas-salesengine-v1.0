@@ -33,8 +33,8 @@ const META = {
   },
   copilot: {
     icon: Sparkles,
-    label: "Copiloto",
-    title: "Créditos do Copiloto — ações automáticas no CRM",
+    label: "Copilot",
+    title: "Créditos do Copilot — ações automáticas no CRM",
   },
 } as const;
 

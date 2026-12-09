@@ -47,7 +47,7 @@ const Billing = () => {
   const [processing, setProcessing] = useState(false);
   const [pixDialogOpen, setPixDialogOpen] = useState(false);
   const [pixData, setPixData] = useState<{ qrCode: string; copyPaste: string } | null>(null);
-  // T11 — Solo API WhatsApp instances section
+  // T11 — Rev API WhatsApp instances section
   const [soloInstances, setSoloInstances] = useState<SoloInstance[]>([]);
   const [subscriptionStatus, setSubscriptionStatus] = useState<string | null>(null);
   const { toast } = useToast();
@@ -91,7 +91,7 @@ const Billing = () => {
           setSubscriptionStatus(equipe.subscription_status ?? null);
         }
 
-        // T11 — fetch the team's Solo API WhatsApp instances for the charges section
+        // T11 — fetch the team's Rev API WhatsApp instances for the charges section
         const { data: instances, error: instErr } = await supabase
           .from('wpp_instances')
           .select('id, instance_name, display_name, status, phone, billing_active, connected_at')
@@ -373,14 +373,14 @@ const Billing = () => {
           </CardContent>
         </Card>
 
-        {/* T11 — Solo API WhatsApp instances */}
+        {/* T11 — Rev API WhatsApp instances */}
         <Card>
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle className="flex items-center gap-2">
                   <MessageSquare className="h-4 w-4 text-primary" />
-                  Conexões WhatsApp (Solo API)
+                  Conexões WhatsApp (Rev API)
                 </CardTitle>
                 <CardDescription>
                   Instâncias dedicadas conectadas direto à API Solo
@@ -394,7 +394,7 @@ const Billing = () => {
           <CardContent className="space-y-4">
             {soloInstances.length === 0 ? (
               <p className="text-sm text-muted-foreground py-2">
-                Nenhuma conexão Solo API ativa para esta equipe.
+                Nenhuma conexão Rev API ativa para esta equipe.
               </p>
             ) : (
               <div className="space-y-2.5">
@@ -452,7 +452,7 @@ const Billing = () => {
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>
                   <span className="font-semibold">Assinatura não configurada.</span>{" "}
-                  A cobrança das instâncias Solo API não é postada até que a integração Asaas esteja configurada para esta equipe.
+                  A cobrança das instâncias Rev API não é postada até que a integração Asaas esteja configurada para esta equipe.
                 </span>
               </div>
             )}

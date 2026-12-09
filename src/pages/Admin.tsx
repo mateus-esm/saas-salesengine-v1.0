@@ -679,7 +679,7 @@ const Admin = () => {
     }
   };
 
-  // ─── Solo API Instances handlers ──────────────────────────────────────────────
+  // ─── Rev API Instances handlers ──────────────────────────────────────────────
 
   const handleSyncBilling = async (instance: any) => {
     setSyncingBillingId(instance.id);
@@ -914,7 +914,7 @@ const Admin = () => {
                               </span>
                               <span className="flex items-center gap-1">
                                 <Badge variant="outline">{billing.copilot_balance.toLocaleString()}</Badge>
-                                <span className="text-muted-foreground">copiloto</span>
+                                <span className="text-muted-foreground">Copilot</span>
                               </span>
                             </div>
                           ) : (
@@ -1024,16 +1024,16 @@ const Admin = () => {
           <Card>
             <CardHeader>
               <div>
-                <CardTitle>Instâncias Solo API</CardTitle>
+                <CardTitle>Instâncias Rev API</CardTitle>
                 <CardDescription>
-                  Gerenciamento de instâncias WhatsApp Solo API por equipe. Painel read-only com sincronização de billing.
+                  Gerenciamento de instâncias WhatsApp Rev API por equipe. Painel read-only com sincronização de billing.
                 </CardDescription>
               </div>
             </CardHeader>
             <CardContent>
               {wppInstances.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
-                  Nenhuma instância Solo API registrada.
+                  Nenhuma instância Rev API registrada.
                 </div>
               ) : (
                 <Table>
@@ -1353,7 +1353,7 @@ const Admin = () => {
                   </h3>
                   <p className="text-xs text-muted-foreground">
                     Gerenciados pelo botão <Coins className="inline h-3 w-3" /> na tabela de equipes
-                    (ou pela aba Faturamento): carteira de Atendimento, carteira de Copiloto,
+                    (ou pela aba Faturamento): carteira de Atendimento, carteira de Copilot,
                     plano e adicionais. É o único caminho que chega no extrato do cliente e
                     religa o agente.
                   </p>

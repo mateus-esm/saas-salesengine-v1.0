@@ -28,7 +28,8 @@ describe("Login · Rev 2", () => {
     expect(getByText("Times. Agentes. Automações. Um só motor de receita.")).toBeTruthy();
     expect(getAllByRole("img", { name: "Rev" }).length).toBeGreaterThan(0);
     expect(getAllByAltText("Solo Ventures").length).toBeGreaterThan(0);
-    expect(container.textContent).not.toMatch(/Portal|Solo Rev/);
+    expect(container.textContent).not.toMatch(/Portal/);
+    expect(container.textContent).not.toContain(["Solo", "Rev"].join(" "));
   });
 
   it("o Copilot acelera enquanto o login é feito", async () => {

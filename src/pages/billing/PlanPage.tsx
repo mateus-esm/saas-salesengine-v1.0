@@ -185,7 +185,7 @@ export default function PlanPage() {
                       <strong>{formatCredits(plan.credits_whatsapp)}</strong> créditos de Atendimento
                     </Feature>
                     <Feature icon={Sparkles}>
-                      <strong>{formatCredits(plan.credits_copilot)}</strong> créditos de Copiloto
+                      <strong>{formatCredits(plan.credits_copilot)}</strong> créditos de Copilot
                     </Feature>
                     <Feature icon={Users}>
                       até <strong>{String(meta.seat_limit ?? "—")}</strong> usuários

@@ -2,7 +2,6 @@ import {
   MessageCircle,
   LayoutDashboard,
   Headphones,
-  Zap,
   BarChart3,
   Cpu,
   Webhook,
@@ -16,6 +15,7 @@ import { useTenant } from "@/contexts/TenantContext";
 import { useRole } from "@/hooks/useRole";
 import { AppHubCard } from "@/components/AppHubCard";
 import { CopilotHome } from "@/components/crm/copilot/CopilotHome";
+import { PoweredBySolo } from "@/components/brand/PoweredBySolo";
 
 const Home = () => {
   const { profile, equipe } = useAuth();
@@ -145,9 +145,8 @@ const Home = () => {
             <p className="text-lg text-muted-foreground mb-2">
               {equipe?.nome || "Assistente"} • Sua máquina de vendas automatizada
             </p>
-            <p className="text-sm text-muted-foreground flex items-center justify-center gap-1.5">
-              {profile?.nome_completo} • Powered by Solo Ventures{" "}
-              <Zap className="h-4 w-4 text-primary fill-primary" />
+            <p className="text-sm text-muted-foreground flex items-center justify-center gap-2">
+              {profile?.nome_completo} <span aria-hidden>•</span> <PoweredBySolo />
             </p>
           </div>
         </div>

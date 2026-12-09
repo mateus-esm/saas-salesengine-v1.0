@@ -44,7 +44,7 @@ export interface Conversation {
   agent_name: string | null;
   gpt_maker_chat_id: string | null;
   /**
-   * SE-REV-006 — preenchido quando a conversa vive numa instância Solo API,
+   * SE-REV-006 — preenchido quando a conversa vive numa instância Rev API,
    * que é uma conexão NÃO OFICIAL (janela sempre aberta).
    */
   solo_instance_id: string | null;

@@ -76,11 +76,11 @@ const Chat = () => {
         .limit(1);
       setHasSoloInstance((data?.length ?? 0) > 0);
     } catch (err) {
-      console.error("Erro ao verificar Solo API:", err);
+      console.error("Erro ao verificar Rev API:", err);
     }
   }, [profile?.equipe_id]);
 
-  // T10 — Keep Solo API smart-window state fresh while Chat is open.
+  // T10 — Keep Rev API smart-window state fresh while Chat is open.
   useEffect(() => {
     void refetchSoloInstanceState();
 
@@ -218,7 +218,7 @@ const Chat = () => {
     const stageName = stages.find(s => s.id === lead?.stage_id)?.name || "Novo Lead";
 
     // SE-REV-006: a janela vem do tipo de conexão. Conexão não oficial
-    // (WhatsApp Web/QR, Z-API ou Solo API) nunca fecha; CLOUD_API mantém as 24 h
+    // (WhatsApp Web/QR, Z-API ou Rev API) nunca fecha; CLOUD_API mantém as 24 h
     // contadas da última mensagem do cliente. A conta mora em um lugar só —
     // `src/lib/service-window.ts`.
     const serviceWindow = resolveServiceWindow({
@@ -405,7 +405,7 @@ const Chat = () => {
         });
       }
 
-      toast.success(isHuman ? "Devolvido ao Solo AI" : "Atendimento assumido");
+      toast.success(isHuman ? "Devolvido ao Rev Copilot" : "Atendimento assumido");
     } catch (err) {
       console.error("Erro ao alternar atendimento:", err);
       toast.error("Erro ao alternar atendimento");
@@ -623,15 +623,15 @@ const Chat = () => {
                           mediaType: msg.media_type as 'image' | 'audio' | 'video' | 'document' | undefined,
                           readAt: msg.read_at ? new Date(msg.read_at) : undefined,
                           senderName: msg.sender_type === 'ai'
-                            ? (selectedConversation?.agent_name || 'Solo AI')
+                            ? (selectedConversation?.agent_name || 'Rev Copilot')
                             : msg.sender_type === 'agent'
                               ? (() => {
                                   const sid = (msg as any).sender_id;
                                   if (sid) {
                                     const member = teamMembers.find(m => m.id === sid);
-                                    if (member) return member.nome_completo || member.email || selectedConversation?.agent_name || 'Solo AI';
+                                    if (member) return member.nome_completo || member.email || selectedConversation?.agent_name || 'Rev Copilot';
                                   }
-                                  return selectedConversation?.agent_name || 'Solo AI';
+                                  return selectedConversation?.agent_name || 'Rev Copilot';
                                 })()
                               : undefined,
                         }}

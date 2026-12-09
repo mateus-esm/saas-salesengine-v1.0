@@ -13,7 +13,7 @@ import {
 /**
  * SE-REV-006 — a janela de atendimento é decidida pelo TIPO DE CONEXÃO.
  *
- * Não oficial (WHATSAPP / Z_API no provider, ou Solo API): SEMPRE aberta, mesmo
+ * Não oficial (WHATSAPP / Z_API no provider, ou Rev API): SEMPRE aberta, mesmo
  * que o cliente nunca tenha escrito. Oficial (CLOUD_API): a regra de 24 h
  * contada da última mensagem do cliente.
  */
@@ -36,7 +36,7 @@ describe("isNonOfficialConnection", () => {
     expect(isNonOfficialConnection({ providerChannelType: "whatsapp" })).toBe(true);
   });
 
-  it("reconhece a conexão via Solo API pelos dois sinais", () => {
+  it("reconhece a conexão via Rev API pelos dois sinais", () => {
     expect(isNonOfficialConnection({ conversationSoloInstanceId: "inst-1" })).toBe(true);
     expect(isNonOfficialConnection({ hasConnectedSoloInstance: true })).toBe(true);
   });
@@ -97,7 +97,7 @@ describe("resolveServiceWindow", () => {
     }
   });
 
-  it("Solo API está sempre aberta (instância do tenant e conversa da instância)", () => {
+  it("Rev API está sempre aberta (instância do tenant e conversa da instância)", () => {
     expect(resolveServiceWindow({ hasConnectedSoloInstance: true, now: NOW }).open).toBe(true);
     expect(resolveServiceWindow({ conversationSoloInstanceId: "inst-9", now: NOW }).open).toBe(true);
     expect(
@@ -150,7 +150,7 @@ describe("resolveServiceWindow", () => {
   });
 });
 
-describe("SE-SUP1-2 — Instagram/Messenger (Meta-messaging) não herdam a Solo API", () => {
+describe("SE-SUP1-2 — Instagram/Messenger (Meta-messaging) não herdam a Rev API", () => {
   it("reconhece os canais Meta pelo nome normalizado", () => {
     expect(isMetaMessagingChannel("instagram")).toBe(true);
     expect(isMetaMessagingChannel(" Messenger ")).toBe(true);

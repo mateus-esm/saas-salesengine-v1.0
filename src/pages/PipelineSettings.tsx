@@ -492,7 +492,7 @@ const PipelineEditor = ({ pipeline, onSave }: PipelineEditorProps) => {
                   placeholder="Para que serve esta pipeline? Ex.: Leads qualificados de energia solar residencial."
                 />
                 <p className="mt-1 text-xs text-muted-foreground">
-                  A descrição ajuda o copiloto a entender o contexto e classificar leads corretamente.
+                  A descrição ajuda o Copilot a entender o contexto e classificar leads corretamente.
                 </p>
               </div>
             </CardContent>
@@ -708,7 +708,7 @@ const PipelineEditor = ({ pipeline, onSave }: PipelineEditorProps) => {
               </div>
               {!camposOpen && (
                 <CardDescription className="mt-1">
-                  Dicionário de campos compartilhado por todos os pipelines. Use descrições para treinar o copiloto.
+                  Dicionário de campos compartilhado por todos os pipelines. Use descrições para treinar o Copilot.
                 </CardDescription>
               )}
             </CardHeader>

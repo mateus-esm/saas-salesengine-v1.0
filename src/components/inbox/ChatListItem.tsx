@@ -263,7 +263,7 @@ export function ChatListItem({
           {session.status === "bot_handling" ? (
             <Badge variant="secondary" className="gap-1 text-xs bg-primary/10 text-[hsl(14_85%_38%)] dark:text-rev-copilot ring-1 ring-primary/25">
               <Bot className="h-3 w-3" />
-              {session.agentName || 'Solo AI'}
+              {session.agentName || 'Rev Copilot'}
             </Badge>
           ) : session.status === "human_handling" ? (
             <Badge variant="secondary" className="gap-1 text-xs bg-foreground/[0.06] text-foreground ring-1 ring-foreground/15">

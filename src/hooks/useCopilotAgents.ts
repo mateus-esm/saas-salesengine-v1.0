@@ -116,10 +116,10 @@ export const useCopilotAgents = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey });
-      toast.success("Configuração do copiloto salva!");
+      toast.success("Configuração do Copilot salva!");
     },
     onError: (e: Error) =>
-      toast.error("Erro ao salvar configuração do copiloto: " + e.message),
+      toast.error("Erro ao salvar configuração do Copilot: " + e.message),
   });
 
   return {

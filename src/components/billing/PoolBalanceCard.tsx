@@ -11,7 +11,7 @@ const POOL_META: Record<CreditPool, { label: string; hint: string; icon: React.E
     accent: "text-green-600",
   },
   copilot: {
-    label: "Copiloto",
+    label: "Copilot",
     hint: "Consumidos pelas ações automáticas no CRM",
     icon: Sparkles,
     accent: "text-violet-600",

@@ -144,7 +144,7 @@ export function TeamBillingDialog({
       toast({
         title: n > 0 ? "Créditos concedidos" : "Ajuste aplicado",
         description:
-          `Novo saldo de ${pool === "whatsapp" ? "Atendimento" : "Copiloto"}: ${formatCredits(balance)}.`
+          `Novo saldo de ${pool === "whatsapp" ? "Atendimento" : "Copilot"}: ${formatCredits(balance)}.`
           + agentNote,
       });
       setReason("");
@@ -246,7 +246,7 @@ export function TeamBillingDialog({
         {/* ── Snapshot ── */}
         <div className="grid gap-2 sm:grid-cols-4">
           <Stat icon={MessageCircle} label="Atendimento" value={formatCredits(team.whatsapp_balance)} />
-          <Stat icon={Sparkles} label="Copiloto" value={formatCredits(team.copilot_balance)} />
+          <Stat icon={Sparkles} label="Copilot" value={formatCredits(team.copilot_balance)} />
           <Stat icon={Package} label="MRR" value={formatBRL(team.mrr)} />
           <Stat
             icon={Radio}
@@ -309,7 +309,7 @@ export function TeamBillingDialog({
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="whatsapp">Atendimento</SelectItem>
-                  <SelectItem value="copilot">Copiloto</SelectItem>
+                  <SelectItem value="copilot">Copilot</SelectItem>
                 </SelectContent>
               </Select>
             </div>
